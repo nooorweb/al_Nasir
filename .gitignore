@@ -1,0 +1,25 @@
+# dependencies
+node_modules
+.next
+
+# Local configuration and generated output
+.env*
+.vercel/
+out/
+dist/
+build/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local reference images and verification scratch files
+/Client details/
+/verification/browser-tools/
+/verification/server.pid
+/verification/server.*.log
+/verification/protected-source-hashes.json
+/verification/*-initial.*
+/verification/*-second.*
+/verification/*-carousel-check.*
+/verification/theme-build-*.log

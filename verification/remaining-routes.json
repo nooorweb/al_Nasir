@@ -1,0 +1,29 @@
+[
+  {
+    "url": "/verification",
+    "passed": true,
+    "style": {
+      "radius": "9999px",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(30, 101, 219)"
+    }
+  },
+  {
+    "url": "/courses/theme-style-check",
+    "passed": true,
+    "style": {
+      "radius": "9999px",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(30, 101, 219)"
+    }
+  },
+  {
+    "url": "/teachers/theme-style-check",
+    "passed": true,
+    "style": {
+      "radius": "9999px",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(30, 101, 219)"
+    }
+  }
+]

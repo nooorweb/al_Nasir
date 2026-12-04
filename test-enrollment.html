@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Enrollment Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .course-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .enroll-btn {
+            background: #3b82f6;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        .enroll-btn:hover {
+            background: #2563eb;
+        }
+        .form-data {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Enrollment Form Test Page</h1>
+    
+    <div class="test-section">
+        <h2>Test Course Cards</h2>
+        <p>Click "Enroll" on any course to test the enrollment form:</p>
+        
+        <div class="course-card">
+            <h3>Safety Course</h3>
+            <p><strong>ID:</strong> 1 | <strong>Price:</strong> 40,000 PKR</p>
+            <button class="enroll-btn" onclick="testEnrollment(1, 'Safety Course', '40000', 'PKR')">
+                Enroll in Safety Course
+            </button>
+        </div>
+        
+        <div class="course-card">
+            <h3>OSHA 30 Hours</h3>
+            <p><strong>ID:</strong> 2 | <strong>Price:</strong> 12,000 PKR</p>
+            <button class="enroll-btn" onclick="testEnrollment(2, 'OSHA 30 Hours', '12000', 'PKR')">
+                Enroll in OSHA 30 Hours
+            </button>
+        </div>
+        
+        <div class="course-card">
+            <h3>DIT Diploma</h3>
+            <p><strong>ID:</strong> 3 | <strong>Price:</strong> 18,000 PKR</p>
+            <button class="enroll-btn" onclick="testEnrollment(3, 'DIT Diploma', '18000', 'PKR')">
+                Enroll in DIT Diploma
+            </button>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>API Test</h2>
+        <p>Test the enrollment API directly:</p>
+        <button class="enroll-btn" onclick="testAPI()">Test API Call</button>
+        <div id="api-result" class="form-data" style="display: none;"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Instructions</h2>
+        <ol>
+            <li>Make sure your Next.js server is running: <code>npm run dev</code></li>
+            <li>Make sure your database is set up with the courses table</li>
+            <li>Click "Enroll" on any course above to test the form</li>
+            <li>Check the browser console for any error messages</li>
+            <li>Fill out the form and submit to test the complete flow</li>
+        </ol>
+    </div>
+
+    <script>
+        function testEnrollment(courseId, courseTitle, coursePrice, courseCurrency) {
+            console.log('Testing enrollment with:');
+            console.log('Course ID:', courseId);
+            console.log('Course Title:', courseTitle);
+            console.log('Course Price:', coursePrice);
+            console.log('Course Currency:', courseCurrency);
+            
+            // This would normally open the enrollment form
+            // For testing, we'll just log the data
+            alert(`Testing enrollment for:\nCourse: ${courseTitle}\nID: ${courseId}\nPrice: ${coursePrice} ${courseCurrency}\n\nCheck console for details.`);
+        }
+        
+        async function testAPI() {
+            const testData = {
+                firstName: "Test",
+                lastName: "User",
+                fatherName: "Test Father",
+                email: "test@example.com",
+                phone: "+92-300-1234567",
+                address: "Test Address, Test City, Pakistan",
+                preferredSchedule: "morning",
+                preferredStartDate: "2025-02-01",
+                additionalRequirements: "Test requirements",
+                courseId: 1,
+                courseTitle: "Safety Course",
+                coursePrice: "40000",
+                courseCurrency: "PKR"
+            };
+            
+            try {
+                const response = await fetch('/api/enrollments', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testData)
+                });
+                
+                const result = await response.json();
+                
+                document.getElementById('api-result').style.display = 'block';
+                document.getElementById('api-result').textContent = 
+                    `Status: ${response.status}\n` +
+                    `Response: ${JSON.stringify(result, null, 2)}`;
+                
+                console.log('API Response:', result);
+            } catch (error) {
+                console.error('API Error:', error);
+                document.getElementById('api-result').style.display = 'block';
+                document.getElementById('api-result').textContent = `Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
+

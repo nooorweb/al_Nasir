@@ -1,0 +1,218 @@
+{
+  "screenshots": [
+    "home-desktop-1440.png",
+    "courses-desktop-1440.png",
+    "about-desktop-1440.png",
+    "contact-desktop-1440.png",
+    "admission-modal-desktop-1440.png",
+    "home-mobile-375.png",
+    "courses-mobile-375.png",
+    "about-mobile-375.png",
+    "contact-mobile-375.png",
+    "admission-modal-mobile-375.png"
+  ],
+  "checks": [
+    {
+      "name": "home",
+      "width": 1440,
+      "layout": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "font": "Lexend, \"Lexend Fallback\", ui-sans-serif, system-ui, sans-serif",
+        "footer": "rgb(26, 45, 98)",
+        "card": {
+          "background": "rgb(255, 255, 255)",
+          "radius": "10px",
+          "border": "rgb(238, 242, 246)",
+          "borderWidth": "1px",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(26, 45, 98, 0.07) 0px 10px 30px -5px"
+        },
+        "sectionPadding": "80px"
+      }
+    },
+    {
+      "name": "primary button / hover / keyboard focus",
+      "size": "desktop",
+      "passed": true
+    },
+    {
+      "name": "secondary contrast / footer gold hover / reduced motion",
+      "size": "desktop",
+      "passed": true
+    },
+    {
+      "name": "courses",
+      "width": 1440,
+      "layout": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "font": "Lexend, \"Lexend Fallback\", ui-sans-serif, system-ui, sans-serif",
+        "footer": "rgb(26, 45, 98)",
+        "card": {
+          "background": "rgb(255, 255, 255)",
+          "radius": "10px",
+          "border": "rgb(238, 242, 246)",
+          "borderWidth": "1px",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(26, 45, 98, 0.07) 0px 10px 30px -5px"
+        }
+      }
+    },
+    {
+      "name": "about",
+      "width": 1440,
+      "layout": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "font": "Lexend, \"Lexend Fallback\", ui-sans-serif, system-ui, sans-serif",
+        "footer": "rgb(26, 45, 98)",
+        "card": {
+          "background": "rgb(255, 255, 255)",
+          "radius": "10px",
+          "border": "rgb(238, 242, 246)",
+          "borderWidth": "1px",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(26, 45, 98, 0.07) 0px 10px 30px -5px"
+        }
+      }
+    },
+    {
+      "name": "contact",
+      "width": 1440,
+      "layout": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "font": "Lexend, \"Lexend Fallback\", ui-sans-serif, system-ui, sans-serif",
+        "footer": "rgb(26, 45, 98)",
+        "card": {
+          "background": "rgb(255, 255, 255)",
+          "radius": "10px",
+          "border": "rgb(238, 242, 246)",
+          "borderWidth": "1px",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(26, 45, 98, 0.07) 0px 10px 30px -5px"
+        }
+      }
+    },
+    {
+      "name": "modal focus trap, Escape, focus return and viewport fit",
+      "size": "desktop",
+      "passed": true
+    },
+    {
+      "name": "modal course lookup (read only)",
+      "size": "desktop",
+      "optionCount": 1
+    },
+    {
+      "name": "home",
+      "width": 375,
+      "layout": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "font": "Lexend, \"Lexend Fallback\", ui-sans-serif, system-ui, sans-serif",
+        "footer": "rgb(26, 45, 98)",
+        "card": {
+          "background": "rgb(255, 255, 255)",
+          "radius": "10px",
+          "border": "rgb(238, 242, 246)",
+          "borderWidth": "1px",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(26, 45, 98, 0.07) 0px 10px 30px -5px"
+        },
+        "sectionPadding": "56px"
+      }
+    },
+    {
+      "name": "primary button / hover / keyboard focus",
+      "size": "mobile",
+      "passed": true
+    },
+    {
+      "name": "secondary contrast / footer gold hover / reduced motion",
+      "size": "mobile",
+      "passed": true
+    },
+    {
+      "name": "courses",
+      "width": 375,
+      "layout": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "font": "Lexend, \"Lexend Fallback\", ui-sans-serif, system-ui, sans-serif",
+        "footer": "rgb(26, 45, 98)",
+        "card": {
+          "background": "rgb(255, 255, 255)",
+          "radius": "10px",
+          "border": "rgb(238, 242, 246)",
+          "borderWidth": "1px",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(26, 45, 98, 0.07) 0px 10px 30px -5px"
+        }
+      }
+    },
+    {
+      "name": "about",
+      "width": 375,
+      "layout": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "font": "Lexend, \"Lexend Fallback\", ui-sans-serif, system-ui, sans-serif",
+        "footer": "rgb(26, 45, 98)",
+        "card": {
+          "background": "rgb(255, 255, 255)",
+          "radius": "10px",
+          "border": "rgb(238, 242, 246)",
+          "borderWidth": "1px",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(26, 45, 98, 0.07) 0px 10px 30px -5px"
+        }
+      }
+    },
+    {
+      "name": "contact",
+      "width": 375,
+      "layout": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "font": "Lexend, \"Lexend Fallback\", ui-sans-serif, system-ui, sans-serif",
+        "footer": "rgb(26, 45, 98)",
+        "card": {
+          "background": "rgb(255, 255, 255)",
+          "radius": "10px",
+          "border": "rgb(238, 242, 246)",
+          "borderWidth": "1px",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(26, 45, 98, 0.07) 0px 10px 30px -5px"
+        }
+      }
+    },
+    {
+      "name": "modal focus trap, Escape, focus return and viewport fit",
+      "size": "mobile",
+      "passed": true
+    },
+    {
+      "name": "modal course lookup (read only)",
+      "size": "mobile",
+      "optionCount": 1
+    }
+  ],
+  "pageErrors": [],
+  "blockedWrites": [
+    {
+      "method": "POST",
+      "url": "https://maps.googleapis.com/$rpc/google.internal.maps.mapsjs.v1.MapsJsInternalService/GetViewportInfo"
+    },
+    {
+      "method": "POST",
+      "url": "https://maps.googleapis.com/$rpc/google.internal.maps.mapsjs.v1.MapsJsInternalService/GetViewportInfo"
+    },
+    {
+      "method": "POST",
+      "url": "https://maps.googleapis.com/$rpc/google.internal.maps.mapsjs.v1.MapsJsInternalService/GetViewportInfo"
+    },
+    {
+      "method": "POST",
+      "url": "https://maps.googleapis.com/$rpc/google.internal.maps.mapsjs.v1.MapsJsInternalService/GetViewportInfo"
+    },
+    {
+      "method": "POST",
+      "url": "https://maps.googleapis.com/$rpc/google.internal.maps.mapsjs.v1.MapsJsInternalService/GetViewportInfo"
+    }
+  ],
+  "failures": []
+}
