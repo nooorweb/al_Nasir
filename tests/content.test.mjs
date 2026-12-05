@@ -16,10 +16,13 @@ test("hostel monthly total excludes the one-time admission charge", () => {
   assert.deepEqual(fees.groups.hostel.rows.filter((row) => row.frequency === "Per month").map((row) => row.amount), [3000, 15000, 5000]);
 });
 
-test("local study alternatives retain their distinct published monthly fees", () => {
+test("local alternatives preserve amounts without assuming an unconfirmed billing period", () => {
   assert.deepEqual(fees.groups.local.rows.map((row) => row.amount), [15000, 2000, 3000]);
   assert.equal(fees.groups.local.rows[0].frequency, "One-time");
   assert.equal(fees.groups.local.rows[1].detail, "Morning or afternoon");
+  assert.match(fees.groups.local.rows[1].frequency, /confirm with the academy/);
+  assert.equal(fees.groups.local.rows[2].frequency, "Per month");
+  assert.equal(fees.groups.local.rows[2].detail, "Morning to night");
 });
 
 test("online and kids charges never acquire an admission fee or an invented amount", () => {
@@ -51,8 +54,32 @@ test("client-provided contacts are published and unprovided details remain absen
   assert.equal(site.contact.email, "alnasar609@gmail.com");
   assert.ok([site.contact.phone, site.contact.address, site.contact.map].every((value) => value === ""));
   assert.ok(Object.values(site.contact.socials).every((value) => value === ""));
-  assert.equal(site.pages.ielts.description, "Launching soon. Start date to be announced.");
+  assert.match(site.pages.ielts.description, /launching IELTS preparation classes very soon, InshaAllah/);
   assert.equal(Object.hasOwn(fees.groups, "ielts"), false);
-  assert.equal(site.pages.gallery.status, "Coming soon");
+  assert.equal(site.pages.gallery.gallery, true);
   assert.equal(site.pages.stories.status, "Coming soon");
+});
+
+test("the supplied facilities, academy vision, female arrangements and IELTS details are all included", () => {
+  const facilities = site.pages.hostel.sections.find((section) => section.heading === "Hostel facilities").items;
+  assert.equal(facilities.length, 7);
+  for (const phrase of ["24-hour English-speaking", "female students", "Comfortable hostel", "Daily English speaking", "Regular classes and activities", "supportive learning", "different cities of Pakistan"]) {
+    assert.ok(facilities.some((item) => item.includes(phrase)), phrase);
+  }
+  assert.ok(site.pages.about.paragraphs.includes(site.vision));
+  assert.ok(site.pages.home.paragraphs.includes(site.vision));
+  assert.match(site.pages.about.paragraphs.join(" "), /across Pakistan.*physical and online/);
+  assert.match(site.pages.female.paragraphs.join(" "), /separate classes.*proper learning arrangements/);
+  assert.match(site.pages.female.paragraphs.join(" "), /comfortable, respectful and supportive/);
+  assert.match(site.pages.female.paragraphs.join(" "), /Both physical and online/);
+  const ielts = site.pages.ielts.sections;
+  assert.equal(ielts[0].items.length, 5);
+  assert.match(ielts[0].items.join(" "), /Professional guidance.*Speaking practice.*Listening, Reading and Writing.*Complete IELTS preparation support/);
+  assert.equal(ielts[1].paragraphs[0], "The confirmed starting date will be announced in December, InshaAllah.");
+  assert.match(fees.ieltsAnnouncement, /December, InshaAllah/);
+  assert.deepEqual(fees.groups.kids.rows.map((row) => row.frequency), ["First 3 months", "Next 3 months", "Next 3 months", "Final 3 months"]);
+  assert.ok(site.pages.online.paragraphs.some((paragraph) => paragraph.includes("different cities and countries")));
+  assert.ok(site.pages.admission.sections.some((section) => section.heading === "Physical admissions"));
+  assert.ok(site.pages.admission.sections.some((section) => section.heading === "Online admissions"));
+  assert.ok(Object.hasOwn(site.contact.socials, "tiktok"));
 });

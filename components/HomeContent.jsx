@@ -10,7 +10,7 @@ const icons = { local: Clock, hostel: Home, online: Laptop, kids: BookOpen, fema
 function programTag(id) {
   switch (id) {
     case "local":
-      return `${site.ui.from} ${formatFee(Math.min(...fees.groups.local.rows.filter((row) => row.frequency === "Per month").map((row) => row.amount)))}${site.ui.monthlySuffix}`;
+      return `${site.ui.from} ${formatFee(Math.min(...fees.groups.local.rows.filter((row) => row.frequency !== "One-time").map((row) => row.amount)))}`;
     case "hostel":
       return `${formatFee(fees.groups.hostel.monthlyTotal)}${site.ui.monthlySuffix}`;
     case "online":
@@ -34,6 +34,11 @@ export default function HomeContent() {
           {site.pages.home.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
         </ul>
       </div>
+
+      <section className="mx-auto max-w-7xl px-4 pt-section sm:px-6 lg:px-8" aria-labelledby="academy-vision">
+        <SectionTitle title={<span id="academy-vision">Our academy & vision</span>} align="left" className="mb-6" />
+        <div className="max-w-3xl space-y-4 leading-relaxed text-body">{site.pages.home.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+      </section>
 
       <section className="mx-auto max-w-7xl px-4 py-section sm:px-6 lg:px-8" aria-labelledby="program-heading">
         <SectionTitle label={site.ui.programLabel} title={<span id="program-heading">{site.ui.programTitle}</span>} description={site.ui.programDescription} align="left" />

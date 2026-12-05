@@ -1,7 +1,7 @@
 const hostelMonthly = [
-  { label: "Rent", amount: 3000, frequency: "Per month" },
-  { label: "Food", amount: 15000, frequency: "Per month" },
-  { label: "Classes", amount: 5000, frequency: "Per month" },
+  { label: "Hostel rent", amount: 3000, frequency: "Per month" },
+  { label: "Food charges", amount: 15000, frequency: "Per month" },
+  { label: "English classes", amount: 5000, frequency: "Per month" },
 ];
 
 export const fees = {
@@ -11,15 +11,14 @@ export const fees = {
   labels: {
     oneTimeAdmission: "ONE-TIME ADMISSION",
     monthlyCharges: "MONTHLY CHARGES",
-    monthlyTuition: "MONTHLY TUITION (CHOOSE ONE)",
-    noAdmissionFee: "No admission fee",
+    localOptions: "CLASS OPTIONS (CHOOSE ONE)",
     admissionFee: "Admission fee",
     paidOnce: "is paid once.",
   },
-  ieltsAnnouncement: "IELTS: launching soon. Start date and fee to be announced.",
+  ieltsAnnouncement: "IELTS preparation classes are launching very soon, InshaAllah. The confirmed starting date will be announced in December, InshaAllah. Fees will be announced.",
   groups: {
     hostel: {
-      title: "Hostel",
+      title: "Hostel fee structure",
       description: "One-time admission and recurring monthly charges.",
       rows: [
         { label: "Admission", amount: 15000, frequency: "One-time" },
@@ -28,16 +27,16 @@ export const fees = {
       monthlyTotal: hostelMonthly.reduce((sum, row) => sum + row.amount, 0),
     },
     local: {
-      title: "Local students",
+      title: "Local students (non-hostel)",
       description: "Choose one daily session or the full-day option.",
       rows: [
         { label: "Admission", amount: 15000, frequency: "One-time" },
-        { label: "One daily session", detail: "Morning or afternoon", amount: 2000, frequency: "Per month" },
-        { label: "Full day", amount: 3000, frequency: "Per month" },
+        { label: "One daily session", detail: "Morning or afternoon", amount: 2000, frequency: "Billing period: confirm with the academy" },
+        { label: "Full day", detail: "Morning to night", amount: 3000, frequency: "Per month" },
       ],
     },
     online: {
-      title: "Online classes",
+      title: "Online course packages",
       description: "Packages by course duration.",
       rows: [
         { label: "2 months", amount: 10000, frequency: "Package" },
@@ -47,13 +46,13 @@ export const fees = {
     },
     kids: {
       id: "kids",
-      title: "Kids English program",
-      description: "One year, in four phases of three months each.",
+      title: "One-year English course for kids",
+      description: "Four phases of three months each. The first three-month fee is Rs. 10,000. Further payment details will be announced.",
       rows: [
-        { label: "Phase 1", amount: 10000, frequency: "3 months" },
-        { label: "Phase 2", amount: null, announcement: "To be announced", frequency: "3 months" },
-        { label: "Phase 3", amount: null, announcement: "To be announced", frequency: "3 months" },
-        { label: "Phase 4", amount: null, announcement: "To be announced", frequency: "3 months" },
+        { label: "Phase 1", amount: 10000, frequency: "First 3 months" },
+        { label: "Phase 2", amount: null, announcement: "To be announced", frequency: "Next 3 months" },
+        { label: "Phase 3", amount: null, announcement: "To be announced", frequency: "Next 3 months" },
+        { label: "Phase 4", amount: null, announcement: "To be announced", frequency: "Final 3 months" },
       ],
     },
   },

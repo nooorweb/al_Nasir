@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import { MessageCircle } from "lucide-react";
 import { site } from "../data/site";
 
 export default function Layout({ children }) {
@@ -18,6 +19,7 @@ export default function Layout({ children }) {
       <Navbar />
       <main id="main-content" className="flex-1" tabIndex={-1}>{children}</main>
       <Footer />
+      {site.contact.whatsapp && <a href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`} aria-label="Contact Al-Nasr on WhatsApp" className="fixed bottom-5 right-5 z-30 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-primary px-4 py-3 font-semibold text-white shadow-floating hover:bg-navy"><MessageCircle aria-hidden="true" className="h-5 w-5" /><span className="hidden sm:inline">WhatsApp</span></a>}
     </div>
   );
 }

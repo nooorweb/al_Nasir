@@ -5,7 +5,7 @@ import { site } from "../data/site";
 export default function Footer() {
   const pages = site.navigation.flatMap((item) => item.children || [item]);
   const programs = site.navigation.find((item) => item.id === "programs");
-  const upcoming = [site.pages.gallery.path, site.pages.stories.path, site.pages.ielts.path];
+  const upcoming = [site.pages.stories.path, site.pages.ielts.path];
 
   return (
     <footer className="site-footer">
