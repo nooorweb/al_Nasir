@@ -10,8 +10,8 @@ export const site = {
   goal,
   contact: {
     phone: "",
-    whatsapp: "",
-    email: "",
+    whatsapp: "+92 323 8005530",
+    email: "alnasar609@gmail.com",
     address: "",
     map: "",
     socials: { facebook: "", instagram: "", youtube: "", linkedin: "" },
@@ -148,10 +148,10 @@ export const site = {
       paragraphs: ["Gallery images are not available on this website yet."],
     },
     contact: {
-      path: "/contact", title: "Contact", label: "Al-Nasr in Chakdara", description: "Academy contact information, when available.",
-      meta: "Contact information for Al-Nasr English Language Academy, Chakdara. Contact details are not yet published.",
+      path: "/contact", title: "Contact", label: "Al-Nasr in Chakdara", description: "Contact the academy through WhatsApp or email.",
+      meta: "Contact Al-Nasr English Language Academy, Chakdara, through the official WhatsApp number or email.",
       heading: "Contact information",
-      paragraphs: ["Phone, WhatsApp, map and social contact details are not yet published on this website.", "A contact form is not available on this website yet."],
+      paragraphs: ["Use our official WhatsApp number or email below to contact the academy.", "A contact form is not available on this website yet."],
       contact: true,
     },
     admission: {

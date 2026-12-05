@@ -44,10 +44,12 @@ test("all requested routes are in the content source and navigation destinations
   assert.ok(Object.values(site.pages).every((page) => page.title && page.meta && page.description && page.paragraphs.length));
 });
 
-test("unprovided contacts and the IELTS fee remain absent", () => {
+test("client-provided contacts are published and unprovided details remain absent", () => {
   assert.equal(site.name, "Al-Nasr English Language Academy, Chakdara");
   assert.equal(site.goal, "Learn English, Build Confidence, and Speak Without Fear.");
-  assert.ok(Object.entries(site.contact).filter(([key]) => key !== "socials").every(([, value]) => value === ""));
+  assert.equal(site.contact.whatsapp.replace(/\D/g, ""), "923238005530");
+  assert.equal(site.contact.email, "alnasar609@gmail.com");
+  assert.ok([site.contact.phone, site.contact.address, site.contact.map].every((value) => value === ""));
   assert.ok(Object.values(site.contact.socials).every((value) => value === ""));
   assert.equal(site.pages.ielts.description, "Launching soon. Start date to be announced.");
   assert.equal(Object.hasOwn(fees.groups, "ielts"), false);

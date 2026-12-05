@@ -19,7 +19,7 @@ Name: **Al-Nasr English Language Academy, Chakdara**.
 
 Goal: **Learn English, Build Confidence, and Speak Without Fear.**
 
-Phone, WhatsApp, map, socials, email and street address remain empty. Unavailable contact buttons and links are hidden. No phone numbers, staff, testimonials, statistics or photographs were invented.
+The client subsequently supplied WhatsApp **03238005530** (stored in international form as **+92 323 8005530**) and email **alnasar609@gmail.com**. Both are displayed on Contact and in the shared footer. Phone calling, map, socials and street address remain empty; unavailable links are hidden. No contact values, staff, testimonials, statistics or photographs were invented.
 
 All 13 requested routes have a page title, meta description, banner and short factual text:
 
@@ -36,7 +36,7 @@ All 13 requested routes have a page title, meta description, banner and short fa
 | `/ielts` | Launch announcement; no fee |
 | `/success-stories` | Coming soon |
 | `/gallery` | Coming soon |
-| `/contact` | Unavailable contact details explained; no form |
+| `/contact` | Client-provided WhatsApp and email; no form |
 | `/admission` | Application form unavailable; study/fee links only |
 
 Contact and admission pages contain no forms, submission handlers or success messages. Apply Now navigates to `/admission`; it does not open or submit the former enrollment form.
@@ -159,4 +159,14 @@ Exact line numbers and per-term results are recorded locally in `verification/ta
 
 ## Remaining unavailable information
 
-Vercel integration cannot be confirmed from inspected public/local evidence. Contact values, female-class arrangements, online schedules/access details, kids Phases 2-4 fees, IELTS start date, gallery and success stories remain unavailable. No details were invented to fill these gaps. Contact and admission submissions remain intentionally unimplemented.
+Vercel integration cannot be confirmed from inspected public/local evidence. Phone calling, map, socials, street address, female-class arrangements, online schedules/access details, kids Phases 2-4 fees, IELTS start date, gallery and success stories remain unavailable. No details were invented to fill these gaps. Contact and admission submissions remain intentionally unimplemented.
+
+## Client contact update - 5 December 2026
+
+- Added the client-provided official WhatsApp number `03238005530`, formatted as `+92 323 8005530`, and email `alnasar609@gmail.com` to `data/site.js`.
+- Existing shared contact rendering now displays these details on Contact and in the footer. WhatsApp links to `https://wa.me/923238005530`; email links to `mailto:alnasar609@gmail.com`.
+- Updated Contact copy and metadata to reflect the available details. The supplied WhatsApp number was not assumed to be a phone-call contact.
+- Updated the existing content test to check supplied contacts and retain assertions that unavailable contacts remain empty. `npm test`: **5 passed**. `npm run build`: **passed, exit 0**, with the same Browserslist warning.
+- Focused browser checks passed at **375px and 1440px**: both contact links visible in Contact and footer, correct destinations, no horizontal overflow, no forms and no external/write requests. WhatsApp and email links were inspected without opening them or sending messages.
+- Updated screenshots: [375px](verification/client-contact-375.png), [1440px](verification/client-contact-1440.png). Local evidence: `verification/client-contact-results.json`, `client-contact-build.log`, `client-contact-check.cjs`. These files are ignored. Earlier full-site checks/screenshots above record the initial content phase before this update.
+- No push or deployment performed; work remains on `alnasr-content`.

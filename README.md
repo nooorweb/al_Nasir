@@ -18,7 +18,7 @@ npm run build
 
 ## Content
 
-Edit academy copy, navigation and empty contact details in `data/site.js`. Edit published charges and announcements in `data/fees.js`. Contact links are hidden when their values are empty. Contact and admission pages do not collect or submit data.
+Edit academy copy, navigation and contact details in `data/site.js`. Edit published charges and announcements in `data/fees.js`. Contact links are hidden when their values are empty. Contact and admission pages do not collect or submit data.
 
 ## Retired files
 
