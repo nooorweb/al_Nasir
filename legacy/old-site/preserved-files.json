@@ -1,0 +1,502 @@
+[
+  {
+    "source": "components/AdmissionButton.jsx",
+    "archive": "legacy/old-site/components/AdmissionButton.jsx",
+    "sha256": "704649f3cb8dae807728e8bbe1afbe9efb7fd79abf15c15761773a0aebc2b598"
+  },
+  {
+    "source": "components/CounterSection.jsx",
+    "archive": "legacy/old-site/components/CounterSection.jsx",
+    "sha256": "43fde27e03e61e183bff4ad55572173cd5f2a6a2535d6119f91c8f885c7384e0"
+  },
+  {
+    "source": "components/CourseCard.jsx",
+    "archive": "legacy/old-site/components/CourseCard.jsx",
+    "sha256": "3220e34ccad91a184cbd6f1cce7064872cbbd4cb4a68adc59edc228cc4d38256"
+  },
+  {
+    "source": "components/CourseGrid.jsx",
+    "archive": "legacy/old-site/components/CourseGrid.jsx",
+    "sha256": "63bd728d570867021d10598409b8435d7373455d1e5024e1a46f3cf1df2582a4"
+  },
+  {
+    "source": "components/CourseSkeleton.jsx",
+    "archive": "legacy/old-site/components/CourseSkeleton.jsx",
+    "sha256": "519b41cc779038ef7c8aef632afd78ea5f6506b282c3a92a597b2191c5330391"
+  },
+  {
+    "source": "components/EnrollmentForm.jsx",
+    "archive": "legacy/old-site/components/EnrollmentForm.jsx",
+    "sha256": "55c6bef6cd567f44fe8c58ed78778aef1e6c9b96277e5072ab7487119a95a8e5"
+  },
+  {
+    "source": "components/FacultyHighlights.jsx",
+    "archive": "legacy/old-site/components/FacultyHighlights.jsx",
+    "sha256": "4a35e4bbcd6ff5094ec86394ddfd1a1d6a6c56ccc2d1918b9e386cd0d52153da"
+  },
+  {
+    "source": "components/Footer.jsx",
+    "archive": "legacy/old-site/components/Footer.jsx",
+    "sha256": "575aed0df28e6da3f8363cca54d6bf4c4c2321853ea1378af960dad2cccd74da"
+  },
+  {
+    "source": "components/Hero.jsx",
+    "archive": "legacy/old-site/components/Hero.jsx",
+    "sha256": "33a6c1f48acc16db2ccf2d2c4adeb5492279ea108d841e27ae7ab91cf8a6e3cf"
+  },
+  {
+    "source": "components/ImageCarousel.jsx",
+    "archive": "legacy/old-site/components/ImageCarousel.jsx",
+    "sha256": "6a6a5e1a148e8aa38f51f4c1b385ca61e60f6a0726107abed608eebdef95386c"
+  },
+  {
+    "source": "components/Layout.jsx",
+    "archive": "legacy/old-site/components/Layout.jsx",
+    "sha256": "d3009bc9734d71b95c72259cb54d421eea589d22bf1b61a8b5b2d3876d55a7df"
+  },
+  {
+    "source": "components/MOUSection.jsx",
+    "archive": "legacy/old-site/components/MOUSection.jsx",
+    "sha256": "6c4643f90a88e5d0c0b8ad12ab9018bf74006cb996d606b698716091ab683563"
+  },
+  {
+    "source": "components/Navbar.jsx",
+    "archive": "legacy/old-site/components/Navbar.jsx",
+    "sha256": "955e0fbfe145c35ca6fb1e34a2ef31c84aeeb612aedd7e7eeba91cf7d54d7474"
+  },
+  {
+    "source": "components/TeacherCard.jsx",
+    "archive": "legacy/old-site/components/TeacherCard.jsx",
+    "sha256": "77a93c78b492ef071a478c3dfddf54765113418b40e21452791674aab8c214b9"
+  },
+  {
+    "source": "pages/about.tsx",
+    "archive": "legacy/old-site/pages/about.tsx",
+    "sha256": "b99db523ce57c2f34d9760e15cc5be7dad3eeebac1597a1b585af1b2bca3b5c5"
+  },
+  {
+    "source": "pages/ceo.jsx",
+    "archive": "legacy/old-site/pages/ceo.jsx",
+    "sha256": "b3fb2d75720d81d97ecdff0dbc97a9b7a09a2a8867790385f59f65ce36192dfa"
+  },
+  {
+    "source": "pages/contact.jsx",
+    "archive": "legacy/old-site/pages/contact.jsx",
+    "sha256": "e4a70aa96f4e83e2f2a7a1350132a629b35e426c20f1d857b3099ff4ccffb579"
+  },
+  {
+    "source": "pages/index.jsx",
+    "archive": "legacy/old-site/pages/index.jsx",
+    "sha256": "b8e39a0bca2d15d6d30f6241612355cc744cfad2b18538990c594b88b17ac7ac"
+  },
+  {
+    "source": "pages/mou-details.jsx",
+    "archive": "legacy/old-site/pages/mou-details.jsx",
+    "sha256": "e562cd34ac1e1ec516353249eab529d3d2bf10c33096fff261f4c4c1f2cb8e66"
+  },
+  {
+    "source": "pages/register.jsx",
+    "archive": "legacy/old-site/pages/register.jsx",
+    "sha256": "d1c498d436d2a7ceb582c93258700be3e827d454613612d154a5c8e6b4d85712"
+  },
+  {
+    "source": "pages/verification.jsx",
+    "archive": "legacy/old-site/pages/verification.jsx",
+    "sha256": "dc70f02b9c92ef9222df6a4e225340f65de60456a9df5009d093538b414959d1"
+  },
+  {
+    "source": "pages/api/enroll.js",
+    "archive": "legacy/old-site/pages/api/enroll.js",
+    "sha256": "72d0cd79869c223bcd1a4e3e9cf6e8973cff8fbb0033a681e320be67cd21fe65"
+  },
+  {
+    "source": "pages/courses/index.jsx",
+    "archive": "legacy/old-site/pages/courses/index.jsx",
+    "sha256": "ca19942841d71d341785a75209dc7a107f1d1cdbf8f9c25d09cca346ac5d38ce"
+  },
+  {
+    "source": "pages/courses/[id].jsx",
+    "archive": "legacy/old-site/pages/courses/[id].jsx",
+    "sha256": "54f18f099f04909bd28bdfc96bf3b4bc0e9aed29991c8959a6eaf41cbb69fc4f"
+  },
+  {
+    "source": "pages/teachers/index.jsx",
+    "archive": "legacy/old-site/pages/teachers/index.jsx",
+    "sha256": "f51100810efeebf70f35c3db3edf5c87e1ad03302c1d19a42ff4b1ae417fdfb0"
+  },
+  {
+    "source": "pages/teachers/[id].jsx",
+    "archive": "legacy/old-site/pages/teachers/[id].jsx",
+    "sha256": "2360aab893a7f7798c67400a7a0d3bb92a8f9fc4daa9e7133eb1053c9090f320"
+  },
+  {
+    "source": "pages/verify/[enrollmentNumber].jsx",
+    "archive": "legacy/old-site/pages/verify/[enrollmentNumber].jsx",
+    "sha256": "15b2fb9259753e473d407cf09cfb3a71757efc62ed11f36ab11ca6c944df7579"
+  },
+  {
+    "source": "data/aboutCarousel.js",
+    "archive": "legacy/old-site/data/aboutCarousel.js",
+    "sha256": "24d05ddaf966a6f781c0c3f6c3d143f30bf4e46840e9e7e13eb44cde4fa80c02"
+  },
+  {
+    "source": "data/courses.js",
+    "archive": "legacy/old-site/data/courses.js",
+    "sha256": "71557a8d23b4ce27d102dbb03fc7432f47d9366a066f935cf75a3014453fe448"
+  },
+  {
+    "source": "data/features.js",
+    "archive": "legacy/old-site/data/features.js",
+    "sha256": "3c3f0ddf6b6875beaacb194f3135971426ca44adaef0b5150ee4143b09b209ea"
+  },
+  {
+    "source": "data/foundation.js",
+    "archive": "legacy/old-site/data/foundation.js",
+    "sha256": "8aa6b01047acf3faa67d8c28b1803f4e31c9b54a0913eaafe9658d24a7e9fd5a"
+  },
+  {
+    "source": "data/homepageCarousel.js",
+    "archive": "legacy/old-site/data/homepageCarousel.js",
+    "sha256": "ac9df47db7e749a36e71f8c35458b53463d4add1264ef85ce34b7ce69e853a1d"
+  },
+  {
+    "source": "data/slides.js",
+    "archive": "legacy/old-site/data/slides.js",
+    "sha256": "f83257a7eb20352d1cc0f1194ec42b49ef01c0f2eab5b72018835922d6bc1da9"
+  },
+  {
+    "source": "data/teachers.js",
+    "archive": "legacy/old-site/data/teachers.js",
+    "sha256": "1adf24b292dd8a97108cff8cbffa68f684df928b29ba1313acded1d6a73da1a4"
+  },
+  {
+    "source": "data/testimonials.js",
+    "archive": "legacy/old-site/data/testimonials.js",
+    "sha256": "ab7a0945a033c13e305df8102397b9aaace757c497ba8f4f8fa9bfc8ce739434"
+  },
+  {
+    "source": "utils/api.js",
+    "archive": "legacy/old-site/utils/api.js",
+    "sha256": "b3a8f5b88bf5f5450aa41ea80d41b7e96dcf5f5a25b5e5387381b97c36baa26f"
+  },
+  {
+    "source": "utils/courseUtils.js",
+    "archive": "legacy/old-site/utils/courseUtils.js",
+    "sha256": "c34484b434fb3d1bf9354d77395bb564d9e87721e22051d4948ddd7e4aff69bc"
+  },
+  {
+    "source": "public/carousel-images",
+    "archive": "legacy/old-site/public/carousel-images",
+    "sha256": "72e490b578e67a113a43ef7758b6d057688ffa6d8262cb4cc178c9e1b8942f7a"
+  },
+  {
+    "source": "public/favicon.ico",
+    "archive": "legacy/old-site/public/favicon.ico",
+    "sha256": "4ffb33ba5715c153e0fde11ceadef6077c2a6127081a5c52a19f50852d75af65"
+  },
+  {
+    "source": "public/favicon.png",
+    "archive": "legacy/old-site/public/favicon.png",
+    "sha256": "c1a4f6d70b9a5b2a9942af1e953d71fae7a0e9c7b7088cff11945765713900c8"
+  },
+  {
+    "source": "public/file.svg",
+    "archive": "legacy/old-site/public/file.svg",
+    "sha256": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4"
+  },
+  {
+    "source": "public/globe.svg",
+    "archive": "legacy/old-site/public/globe.svg",
+    "sha256": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf"
+  },
+  {
+    "source": "public/logo.jpeg",
+    "archive": "legacy/old-site/public/logo.jpeg",
+    "sha256": "a8eda0d739d6249f21effd87cc3dc40ab8bcb7a0537a28450c0186c7d52d0e16"
+  },
+  {
+    "source": "public/next.svg",
+    "archive": "legacy/old-site/public/next.svg",
+    "sha256": "55995dfad6ecb4945a1e856ddca03c5e16aa5bf13fd21b4df6a74ae79357bcfc"
+  },
+  {
+    "source": "public/vercel.svg",
+    "archive": "legacy/old-site/public/vercel.svg",
+    "sha256": "f081337b2fee635b455b63275406a3e7f39d6a014e25ad90dab5a67e62a12ac4"
+  },
+  {
+    "source": "public/window.svg",
+    "archive": "legacy/old-site/public/window.svg",
+    "sha256": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1"
+  },
+  {
+    "source": "public/favicon_io/android-chrome-192x192.png",
+    "archive": "legacy/old-site/public/favicon_io/android-chrome-192x192.png",
+    "sha256": "1aa04bf5136ec062642df4e38ec9980ebc2b9ca1e11a069b38b9310af7ea87d2"
+  },
+  {
+    "source": "public/favicon_io/android-chrome-512x512.png",
+    "archive": "legacy/old-site/public/favicon_io/android-chrome-512x512.png",
+    "sha256": "e83120e59e31eba8970abab12bc6318e872ab2a420ed183b206fa08918f3a8b2"
+  },
+  {
+    "source": "public/favicon_io/apple-touch-icon.png",
+    "archive": "legacy/old-site/public/favicon_io/apple-touch-icon.png",
+    "sha256": "bfdc78474c91fb4a845ab36a1516451541b6e24f52706440be740090be9f5df9"
+  },
+  {
+    "source": "public/favicon_io/favicon-16x16.png",
+    "archive": "legacy/old-site/public/favicon_io/favicon-16x16.png",
+    "sha256": "c4bd002293a306aa26a401dad314c31cb6acff8a90855d415c1cbf5cc24d7270"
+  },
+  {
+    "source": "public/favicon_io/favicon.ico",
+    "archive": "legacy/old-site/public/favicon_io/favicon.ico",
+    "sha256": "4ffb33ba5715c153e0fde11ceadef6077c2a6127081a5c52a19f50852d75af65"
+  },
+  {
+    "source": "public/favicon_io/site.webmanifest",
+    "archive": "legacy/old-site/public/favicon_io/site.webmanifest",
+    "sha256": "3e8af46d17fcf974e17f1fa5926d55e547bfce394942d3f9c78aea97ac5e692f"
+  },
+  {
+    "source": "public/images/banner2.jpeg",
+    "archive": "legacy/old-site/public/images/banner2.jpeg",
+    "sha256": "7b01d79d676b75e08ca834217d27e35fee53a4e650d681297f862af4b47b56b3"
+  },
+  {
+    "source": "public/images/c3.jpeg",
+    "archive": "legacy/old-site/public/images/c3.jpeg",
+    "sha256": "72e490b578e67a113a43ef7758b6d057688ffa6d8262cb4cc178c9e1b8942f7a"
+  },
+  {
+    "source": "public/images/c5.jpeg",
+    "archive": "legacy/old-site/public/images/c5.jpeg",
+    "sha256": "02abf46af4eecc89deeaf5eb87859ba21ab911f89b92265ab4967ee006546a5f"
+  },
+  {
+    "source": "public/images/c6.jpeg",
+    "archive": "legacy/old-site/public/images/c6.jpeg",
+    "sha256": "98f7593fafd5d0a6f5c3acd4381f322ede88ea63b09c992cba28dc0fb10909d4"
+  },
+  {
+    "source": "public/images/carousel-img-3.jpeg",
+    "archive": "legacy/old-site/public/images/carousel-img-3.jpeg",
+    "sha256": "45c9d2132ab6204477186fe8706438019766945424dd961c93b4aa3f0c58cec4"
+  },
+  {
+    "source": "public/images/carousel-img-5.jpeg",
+    "archive": "legacy/old-site/public/images/carousel-img-5.jpeg",
+    "sha256": "1906b6bcea00da84d3d4adc3f2adfc43ee727e4bda171af9671dc3728708910e"
+  },
+  {
+    "source": "public/images/cit.jpeg",
+    "archive": "legacy/old-site/public/images/cit.jpeg",
+    "sha256": "b28aaaaa5df302af3105cc35b369495b0b1eac0c975fe64c16d3ff2236e248a3"
+  },
+  {
+    "source": "public/images/computer.png",
+    "archive": "legacy/old-site/public/images/computer.png",
+    "sha256": "2d32113828f31f0fea6763a54c90322790c399708be61dd7912f78f5b6451424"
+  },
+  {
+    "source": "public/images/course2.jpeg",
+    "archive": "legacy/old-site/public/images/course2.jpeg",
+    "sha256": "45c9d2132ab6204477186fe8706438019766945424dd961c93b4aa3f0c58cec4"
+  },
+  {
+    "source": "public/images/course3.jpeg",
+    "archive": "legacy/old-site/public/images/course3.jpeg",
+    "sha256": "02abf46af4eecc89deeaf5eb87859ba21ab911f89b92265ab4967ee006546a5f"
+  },
+  {
+    "source": "public/images/course4.jpeg",
+    "archive": "legacy/old-site/public/images/course4.jpeg",
+    "sha256": "98f7593fafd5d0a6f5c3acd4381f322ede88ea63b09c992cba28dc0fb10909d4"
+  },
+  {
+    "source": "public/images/design.png",
+    "archive": "legacy/old-site/public/images/design.png",
+    "sha256": "ebbcae2f63d9fb18ea2f52941381597d24c6bc9c3870b7a820119fc077cb7f5c"
+  },
+  {
+    "source": "public/images/eng.png",
+    "archive": "legacy/old-site/public/images/eng.png",
+    "sha256": "a049b297b5bdbf7bce91e0ec175762c60fd3175683e528dabdcedfc22849b2f1"
+  },
+  {
+    "source": "public/images/fire.png",
+    "archive": "legacy/old-site/public/images/fire.png",
+    "sha256": "5c14039c96183524f171ead6a0dc6a94cc25de156efd82c8cf15e43ad48a4aaf"
+  },
+  {
+    "source": "public/images/firstaid.png",
+    "archive": "legacy/old-site/public/images/firstaid.png",
+    "sha256": "5d63e4abb4a1d1f3e3fdcc394d7ef1760a54dfe2c2dd71ec986376a0a4a50662"
+  },
+  {
+    "source": "public/images/form image.jpeg",
+    "archive": "legacy/old-site/public/images/form image.jpeg",
+    "sha256": "72e490b578e67a113a43ef7758b6d057688ffa6d8262cb4cc178c9e1b8942f7a"
+  },
+  {
+    "source": "public/images/Gemini_Generated_Image_fff4dfff4dfff4df (1).png",
+    "archive": "legacy/old-site/public/images/Gemini_Generated_Image_fff4dfff4dfff4df (1).png",
+    "sha256": "c337212923eda321e1ebf74456851719a274393fecf098f6f02470d3ae3337d4"
+  },
+  {
+    "source": "public/images/manager.jpeg",
+    "archive": "legacy/old-site/public/images/manager.jpeg",
+    "sha256": "5f0bfa681b475e5ab9f0fb3fb3d15f5ef621a2007a61828a4423f444dea77759"
+  },
+  {
+    "source": "public/images/mou.jpeg",
+    "archive": "legacy/old-site/public/images/mou.jpeg",
+    "sha256": "4fe7401fd696dd513145775d2e64cdf44256b0949d3f25843053c5278cea6ecc"
+  },
+  {
+    "source": "public/images/noman-khan.jpeg",
+    "archive": "legacy/old-site/public/images/noman-khan.jpeg",
+    "sha256": "de4373f1bc60d3d5066f907424c74cdfb2a181a8738f1dab8706880d49fbffb7"
+  },
+  {
+    "source": "public/images/noor.jpeg",
+    "archive": "legacy/old-site/public/images/noor.jpeg",
+    "sha256": "5de136066fc82c3e7f2200875573c71d58f60a8cc3b67d765340ebeb214c7e37"
+  },
+  {
+    "source": "public/images/ossha.png",
+    "archive": "legacy/old-site/public/images/ossha.png",
+    "sha256": "71ab8447bf9869aad09cca99c2532f9f7817e165a56cba54f3aa868f0a0be2ac"
+  },
+  {
+    "source": "public/images/register.jpeg",
+    "archive": "legacy/old-site/public/images/register.jpeg",
+    "sha256": "8b92091fd9cf1d39720f8b9d7d672cfb9f40b9dc8cbfe9bf080d7eea29b65e43"
+  },
+  {
+    "source": "public/images/safety course.jpeg",
+    "archive": "legacy/old-site/public/images/safety course.jpeg",
+    "sha256": "76a44023f78bf63b4b3360b1b46f434578ddf46ff5cd6e4a9838ac0dcf0b133c"
+  },
+  {
+    "source": "public/images/safety-banner.jpeg",
+    "archive": "legacy/old-site/public/images/safety-banner.jpeg",
+    "sha256": "9ebcd6ecab7346fdbd7916a8525b158a91bf16dd3f4d85aa928311184a94ca0d"
+  },
+  {
+    "source": "public/images/sir-arslan.jpeg",
+    "archive": "legacy/old-site/public/images/sir-arslan.jpeg",
+    "sha256": "eb97ea2a71a5cd57234b8d2d4133bb1c86e55c6e86ce4e3f689681f2555b1e75"
+  },
+  {
+    "source": "public/images/sir-ibrahim.jpeg",
+    "archive": "legacy/old-site/public/images/sir-ibrahim.jpeg",
+    "sha256": "870c2488b31c23d5f1e0cd96301d857bfaba6c1d48085593a06b1bb791a65532"
+  },
+  {
+    "source": "public/images/sir-shermanullah.jpeg",
+    "archive": "legacy/old-site/public/images/sir-shermanullah.jpeg",
+    "sha256": "a4d00788f1a5cb03f647a8b0d497532df7240c8412de09452b61b2601032e583"
+  },
+  {
+    "source": "public/images/sir-wajhullah.jpeg",
+    "archive": "legacy/old-site/public/images/sir-wajhullah.jpeg",
+    "sha256": "8b513d27592b63355e4604163a210feb42610d1e1e9e428a61d2a47a0d92e69d"
+  },
+  {
+    "source": "public/images/sir-yesa.jpeg",
+    "archive": "legacy/old-site/public/images/sir-yesa.jpeg",
+    "sha256": "3b4e46dbe23ee4eab2452b433c22b130950be8195eeedcad33ab3f226aa6092e"
+  },
+  {
+    "source": "public/images/teacher1.jpeg",
+    "archive": "legacy/old-site/public/images/teacher1.jpeg",
+    "sha256": "72e490b578e67a113a43ef7758b6d057688ffa6d8262cb4cc178c9e1b8942f7a"
+  },
+  {
+    "source": "public/images/teacher4.jpeg",
+    "archive": "legacy/old-site/public/images/teacher4.jpeg",
+    "sha256": "45c9d2132ab6204477186fe8706438019766945424dd961c93b4aa3f0c58cec4"
+  },
+  {
+    "source": "public/images/teacher5.jpeg",
+    "archive": "legacy/old-site/public/images/teacher5.jpeg",
+    "sha256": "02abf46af4eecc89deeaf5eb87859ba21ab911f89b92265ab4967ee006546a5f"
+  },
+  {
+    "source": "public/images/teacher6.jpeg",
+    "archive": "legacy/old-site/public/images/teacher6.jpeg",
+    "sha256": "98f7593fafd5d0a6f5c3acd4381f322ede88ea63b09c992cba28dc0fb10909d4"
+  },
+  {
+    "source": "public/images/testimonial1.jpeg",
+    "archive": "legacy/old-site/public/images/testimonial1.jpeg",
+    "sha256": "72e490b578e67a113a43ef7758b6d057688ffa6d8262cb4cc178c9e1b8942f7a"
+  },
+  {
+    "source": "public/images/testimonial2.jpeg",
+    "archive": "legacy/old-site/public/images/testimonial2.jpeg",
+    "sha256": "7b01d79d676b75e08ca834217d27e35fee53a4e650d681297f862af4b47b56b3"
+  },
+  {
+    "source": "public/images/testimonial3.jpeg",
+    "archive": "legacy/old-site/public/images/testimonial3.jpeg",
+    "sha256": "72e490b578e67a113a43ef7758b6d057688ffa6d8262cb4cc178c9e1b8942f7a"
+  },
+  {
+    "source": "public/images/web.png",
+    "archive": "legacy/old-site/public/images/web.png",
+    "sha256": "c337212923eda321e1ebf74456851719a274393fecf098f6f02470d3ae3337d4"
+  },
+  {
+    "source": "public/images/WhatsApp Image 2025-09-24 at 11.32.25 PM.jpeg",
+    "archive": "legacy/old-site/public/images/WhatsApp Image 2025-09-24 at 11.32.25 PM.jpeg",
+    "sha256": "5bfb47fd2670e9106bf1ace51b86dcdcc4fe30c4527f6e289f2680598332aa59"
+  },
+  {
+    "source": "public/images/WhatsApp Image 2025-09-24 at 11.32.27 PM.jpeg",
+    "archive": "legacy/old-site/public/images/WhatsApp Image 2025-09-24 at 11.32.27 PM.jpeg",
+    "sha256": "20dd08f58631e28b4a36a10f787a548498f5aa190e67e1f8eb3412c5fc0960be"
+  },
+  {
+    "source": "public/images/WhatsApp Image 2025-09-24 at 11.32.28 PM.jpeg",
+    "archive": "legacy/old-site/public/images/WhatsApp Image 2025-09-24 at 11.32.28 PM.jpeg",
+    "sha256": "24c88bf26fde2e69c3d7b9ce5c3280d64ae4579aa880f5304f3d1352682b39c9"
+  },
+  {
+    "source": "public/images/mou/mou.jpeg",
+    "archive": "legacy/old-site/public/images/mou/mou.jpeg",
+    "sha256": "4fe7401fd696dd513145775d2e64cdf44256b0949d3f25843053c5278cea6ecc"
+  },
+  {
+    "source": "public/images/mou/mou1.jpeg",
+    "archive": "legacy/old-site/public/images/mou/mou1.jpeg",
+    "sha256": "4c44a287c64539a5db188d759191b611fa58b3a4531bdca7ab4d1e36dab9bd26"
+  },
+  {
+    "source": "public/images/mou/mou2.jpeg",
+    "archive": "legacy/old-site/public/images/mou/mou2.jpeg",
+    "sha256": "9ebcd6ecab7346fdbd7916a8525b158a91bf16dd3f4d85aa928311184a94ca0d"
+  },
+  {
+    "source": "README.md",
+    "archive": "legacy/old-site/support/README.md",
+    "sha256": "2b4b0940b394936a5e017742d6a2b6d0f43afdab602142d812c67a90baf8c133"
+  },
+  {
+    "source": "API_SETUP.md",
+    "archive": "legacy/old-site/support/API_SETUP.md",
+    "sha256": "35707aa54a5dcc500b41c9f7d1f8204a0a85e3d50c814266e8607d5d97430481"
+  },
+  {
+    "source": "test-enrollment-api.js",
+    "archive": "legacy/old-site/support/test-enrollment-api.js",
+    "sha256": "3b3916c4d3f806436151dc9e4cb26c0ed22d55d0b4090d7c25cc9c9ab6c4f768"
+  },
+  {
+    "source": "test-enrollment.html",
+    "archive": "legacy/old-site/support/test-enrollment.html",
+    "sha256": "5ba61098071e7231b0ca50398f9bc07c77f575091357732f682b3ee127d999fe"
+  }
+]

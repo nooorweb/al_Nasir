@@ -1,27 +1,23 @@
 import Head from "next/head";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import AdmissionButton from "./AdmissionButton";
-
+import { site } from "../data/site";
 
 export default function Layout({ children }) {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <Head>
-        <title>Global English Language & Computer Academy Bannu</title>
+        <title>{site.name}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content="Empowering Minds, Shaping Futures - Professional computer courses and English language training in Bannu" />
-        <link rel="icon" href="/favicon.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png" />
-        <link rel="apple-touch-icon" href="/favicon_io/apple-touch-icon.png" />
-        <link rel="manifest" href="/favicon_io/site.webmanifest" />
+        <meta name="description" content={site.goal} key="description" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </Head>
-
+      <a href="#main-content" className="sr-only z-50 rounded-full bg-white px-5 py-3 text-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        {site.ui.skipLink}
+      </a>
       <Navbar />
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1" tabIndex={-1}>{children}</main>
       <Footer />
-      <AdmissionButton />
     </div>
   );
 }
-
