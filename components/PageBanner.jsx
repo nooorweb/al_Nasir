@@ -1,0 +1,15 @@
+import Link from "next/link";
+import { site } from "../data/site";
+
+export default function PageBanner({ page }) {
+  return (
+    <section className="bg-hero-gradient px-4 py-section text-white sm:px-6 lg:px-8" aria-labelledby="page-title">
+      <div className="mx-auto max-w-7xl">
+        <span className="mb-5 inline-flex rounded-full bg-accent px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-navy">{page.label}</span>
+        <h1 id="page-title" className="max-w-5xl text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">{page.title}</h1>
+        <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/90 sm:text-lg">{page.description}</p>
+        {page.path !== "/" && <nav aria-label={site.ui.home} className="mt-7 text-sm text-white/80"><Link href="/" className="rounded-sm underline-offset-4 hover:text-accent hover:underline">{site.ui.home}</Link><span aria-hidden="true" className="mx-3">/</span><span aria-current="page">{page.title}</span></nav>}
+      </div>
+    </section>
+  );
+}

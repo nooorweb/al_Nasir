@@ -15,6 +15,7 @@ yarn-error.log*
 
 # Local reference images and verification scratch files
 /Client details/
+/verification/
 /verification/browser-tools/
 /verification/server.pid
 /verification/server.*.log

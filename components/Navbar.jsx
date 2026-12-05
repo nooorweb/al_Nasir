@@ -1,139 +1,118 @@
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/router";
+import { useEffect, useRef, useState } from "react";
 import Button from "./Button";
+import { site } from "../data/site";
 
 export default function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { asPath } = useRouter();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState(null);
+  const header = useRef(null);
+  const mobileToggle = useRef(null);
+  const toggles = useRef({});
+  const lists = useRef({});
+
+  const closeNavigation = () => {
+    setMobileOpen(false);
+    setOpenGroup(null);
+  };
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setOpenGroup(null);
+  }, [asPath]);
+
+  useEffect(() => {
+    const outside = (event) => {
+      if (!header.current?.contains(event.target)) {
+        setOpenGroup(null);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, []);
+
+  const activePath = asPath.split(/[?#]/)[0];
+  const linkClass = (href) => `block rounded-md px-3 py-2.5 text-sm font-medium transition-colors hover:bg-surface hover:text-primary ${activePath === href ? "text-primary" : "text-navy"}`;
+
+  const groupKey = (event, id) => {
+    if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+    event.preventDefault();
+    setOpenGroup(id);
+    requestAnimationFrame(() => {
+      const links = Array.from(lists.current[id]?.querySelectorAll("a") || []);
+      const current = links.indexOf(document.activeElement);
+      const next = event.key === "ArrowDown"
+        ? (current + 1) % links.length
+        : (current < 0 ? links.length - 1 : (current - 1 + links.length) % links.length);
+      links[next]?.focus();
+    });
+  };
+
+  const escape = (event) => {
+    if (event.key !== "Escape") return;
+    if (openGroup) {
+      event.preventDefault();
+      toggles.current[openGroup]?.focus();
+      setOpenGroup(null);
+    } else if (mobileOpen) {
+      event.preventDefault();
+      setMobileOpen(false);
+      mobileToggle.current?.focus();
+    }
+  };
 
   return (
-    <header className="sticky top-0 z-30 w-full border-b bg-white/95 backdrop-blur shadow-sm">
-      <div className="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
-        <Link href="/" className="text-xl font-bold tracking-tight text-navy flex items-center gap-2 font-heading">
-          <img src="/logo.jpeg" alt="Global English Language & Computer Academy Bannu" className="h-12 w-auto" />
+    <header ref={header} onKeyDown={escape} className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur">
+      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+        <Link href="/" onClick={closeNavigation} className="flex min-w-0 items-center gap-3 text-navy" aria-label={site.name}>
+          <span aria-hidden="true" className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-card bg-navy text-base font-bold text-accent">{site.initials}</span>
+          <span className="min-w-0">
+            <span className="block text-lg font-bold leading-tight">{site.shortName}</span>
+            <span className="block text-xs leading-relaxed text-body">{site.descriptor}</span>
+            <span className="block text-xs text-body">{site.location}</span>
+          </span>
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-8 text-sm font-medium">
-          <Link href="/" className="text-body hover:text-primary transition-colors duration-300 relative group">
-            Home
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-          </Link>
-          <Link href="/courses" className="text-body hover:text-primary transition-colors duration-300 relative group">
-            Courses
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-          </Link>
-          <Link href="/teachers" className="text-body hover:text-primary transition-colors duration-300 relative group">
-            Teachers
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-          </Link>
-          <Link href="/about" className="text-body hover:text-primary transition-colors duration-300 relative group">
-            About
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-          </Link>
-          <Link href="/contact" className="text-body hover:text-primary transition-colors duration-300 relative group">
-            Contact
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-          </Link>
-          <Link href="/ceo" className="text-body hover:text-primary transition-colors duration-300 relative group">
-            Our Leadership
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-          </Link>
-          <Link href="/verification" className="text-body hover:text-primary transition-colors duration-300 relative group">
-            Verification
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-          </Link>
-        </nav>
-
-        {/* CTA Button */}
-        <div className="hidden xl:flex items-center gap-4">
-          <Button
-            href="/courses"
-            variant="primary"
-            size="sm"
-          >
-            Get Started
-          </Button>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle navigation"
-          aria-expanded={isMenuOpen}
-          className="xl:hidden p-2 rounded-lg hover:bg-surface transition-colors"
-        >
-          <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'} text-xl text-body`}></i>
+        <button ref={mobileToggle} type="button" className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-border text-navy xl:hidden"
+          aria-label={mobileOpen ? site.ui.closeMenu : site.ui.openMenu} aria-expanded={mobileOpen} aria-controls="academy-navigation"
+          onClick={() => { setMobileOpen(!mobileOpen); setOpenGroup(null); }}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">
+            {mobileOpen ? <path d="m6 6 12 12M6 18 18 6" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
+          </svg>
         </button>
+
+        <nav id="academy-navigation" aria-label={site.ui.navigation}
+          className={`${mobileOpen ? "block" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto border-b border-border bg-white px-4 py-4 shadow-card xl:static xl:block xl:max-h-none xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none`}>
+          <ul className="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-1">
+            {site.navigation.map((item) => item.children ? (
+              <li key={item.id} className="relative"
+                onKeyDown={(event) => groupKey(event, item.id)}
+                onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpenGroup((current) => current === item.id ? null : current); }}>
+                <button ref={(element) => { toggles.current[item.id] = element; }} type="button"
+                  aria-expanded={openGroup === item.id} aria-controls={`navigation-${item.id}`}
+                  className="flex w-full items-center justify-between gap-2 rounded-md px-3 py-2.5 text-sm font-medium text-navy hover:bg-surface hover:text-primary"
+                  onClick={() => setOpenGroup(openGroup === item.id ? null : item.id)}>
+                  {item.label}
+                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" className={`h-3 w-3 transition-transform ${openGroup === item.id ? "rotate-180" : ""}`}><path d="m3 6 5 5 5-5" strokeWidth="2" /></svg>
+                </button>
+                {openGroup === item.id && (
+                  <ul ref={(element) => { lists.current[item.id] = element; }} id={`navigation-${item.id}`} className="ml-3 border-l border-border pl-2 xl:absolute xl:left-0 xl:top-full xl:m-0 xl:min-w-[220px] xl:rounded-card xl:border xl:border-card-border xl:bg-white xl:p-2 xl:shadow-card">
+                    {item.children.filter((child) => child.href).map((child) => (
+                      <li key={child.href}><Link href={child.href} className={linkClass(child.href)} onClick={closeNavigation} aria-current={activePath === child.href ? "page" : undefined}>{child.label}</Link></li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ) : item.href ? (
+              <li key={item.href}><Link href={item.href} className={linkClass(item.href)} onClick={closeNavigation} aria-current={activePath === item.href ? "page" : undefined}>{item.label}</Link></li>
+            ) : null)}
+            {site.ui.applyHref && <li className="mt-3 xl:ml-3 xl:mt-0"><Button href={site.ui.applyHref} onClick={closeNavigation}>{site.ui.apply}</Button></li>}
+          </ul>
+        </nav>
       </div>
-
-      {/* Mobile Navigation */}
-      {isMenuOpen && (
-        <div className="xl:hidden border-t bg-white shadow-lg">
-          <nav className="px-4 py-4 space-y-3">
-            <Link
-              href="/"
-              className="block text-body hover:text-primary transition-colors py-2 font-medium"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Home
-            </Link>
-            <Link
-              href="/courses"
-              className="block text-body hover:text-primary transition-colors py-2 font-medium"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Courses
-            </Link>
-            <Link
-              href="/teachers"
-              className="block text-body hover:text-primary transition-colors py-2 font-medium"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Teachers
-            </Link>
-            <Link
-              href="/about"
-              className="block text-body hover:text-primary transition-colors py-2 font-medium"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              About
-            </Link>
-            <Link
-              href="/contact"
-              className="block text-body hover:text-primary transition-colors py-2 font-medium"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Contact
-            </Link>
-            <Link
-              href="/ceo"
-              className="block text-body hover:text-primary transition-colors py-2 font-medium"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Our Leadership
-            </Link>
-            <Link
-              href="/verification"
-              className="block text-body hover:text-primary transition-colors py-2 font-medium"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Verification
-            </Link>
-
-            <div className="pt-4 border-t">
-              <Button
-                href="/courses"
-                variant="primary"
-                size="md"
-                className="w-full"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Get Started
-              </Button>
-            </div>
-          </nav>
-        </div>
-      )}
     </header>
   );
 }
-
