@@ -20,7 +20,7 @@ npm run build
 
 Edit academy copy, navigation and contact details in `data/site.js`. Edit published charges and announcements in `data/fees.js`. Contact links are hidden when their values are empty. The admission form prepares a WhatsApp enquiry for the visitor to review and send; it does not store applications or confirm admission. Original academy photos are in `public/images/`.
 
-The academy still needs to confirm the exact address/Google Maps pin, phone contact, social profiles, hostel media and student testimonials. The Rs. 2,000 daily-session option is shown without an assumed billing period until the academy confirms it. IELTS retains the supplied December announcement without inventing a start date or year.
+The Rs. 2,000 morning or afternoon option is a confirmed monthly fee for one daily session. The existing +92 323 8005530 number is for WhatsApp only; the academy will provide a separate phone number. The exact address/Google Maps pin, social profiles, hostel media and student testimonials are still pending. IELTS retains the supplied December announcement without inventing a start date or year.
 
 ## Retired files
 

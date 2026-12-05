@@ -10,7 +10,7 @@ const icons = { local: Clock, hostel: Home, online: Laptop, kids: BookOpen, fema
 function programTag(id) {
   switch (id) {
     case "local":
-      return `${site.ui.from} ${formatFee(Math.min(...fees.groups.local.rows.filter((row) => row.frequency !== "One-time").map((row) => row.amount)))}`;
+      return `${site.ui.from} ${formatFee(Math.min(...fees.groups.local.rows.filter((row) => row.frequency !== "One-time").map((row) => row.amount)))}${site.ui.monthlySuffix}`;
     case "hostel":
       return `${formatFee(fees.groups.hostel.monthlyTotal)}${site.ui.monthlySuffix}`;
     case "online":

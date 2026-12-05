@@ -16,11 +16,11 @@ test("hostel monthly total excludes the one-time admission charge", () => {
   assert.deepEqual(fees.groups.hostel.rows.filter((row) => row.frequency === "Per month").map((row) => row.amount), [3000, 15000, 5000]);
 });
 
-test("local alternatives preserve amounts without assuming an unconfirmed billing period", () => {
+test("local alternatives retain the confirmed monthly fees and separate one-time admission", () => {
   assert.deepEqual(fees.groups.local.rows.map((row) => row.amount), [15000, 2000, 3000]);
   assert.equal(fees.groups.local.rows[0].frequency, "One-time");
   assert.equal(fees.groups.local.rows[1].detail, "Morning or afternoon");
-  assert.match(fees.groups.local.rows[1].frequency, /confirm with the academy/);
+  assert.equal(fees.groups.local.rows[1].frequency, "Per month");
   assert.equal(fees.groups.local.rows[2].frequency, "Per month");
   assert.equal(fees.groups.local.rows[2].detail, "Morning to night");
 });

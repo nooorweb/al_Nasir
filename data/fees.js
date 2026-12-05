@@ -31,7 +31,7 @@ export const fees = {
       description: "Choose one daily session or the full-day option.",
       rows: [
         { label: "Admission", amount: 15000, frequency: "One-time" },
-        { label: "One daily session", detail: "Morning or afternoon", amount: 2000, frequency: "Billing period: confirm with the academy" },
+        { label: "One daily session", detail: "Morning or afternoon", amount: 2000, frequency: "Per month" },
         { label: "Full day", detail: "Morning to night", amount: 3000, frequency: "Per month" },
       ],
     },
