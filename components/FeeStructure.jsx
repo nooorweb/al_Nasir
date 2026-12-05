@@ -6,14 +6,14 @@ import { site } from "../data/site";
 export default function FeeStructure({ groups, showAnnouncement = false }) {
   return (
     <>
-    <div className={groups.length > 1 ? "grid gap-6 lg:auto-rows-fr lg:grid-cols-2" : "mx-auto max-w-3xl"}>
+    <div className="grid gap-6 lg:auto-rows-fr lg:grid-cols-2">
       {groups.map((key) => {
         const group = fees.groups[key];
         const admission = group.rows.find((row) => row.frequency === "One-time");
         const monthly = key === "hostel" || key === "local";
         const rows = monthly ? group.rows.filter((row) => row.frequency === "Per month") : group.rows;
         return (
-          <section key={key} id={group.id} aria-labelledby={`fee-${key}`} data-fee-group={key} className="theme-card flex h-full flex-col p-5 sm:p-8">
+          <section key={key} id={group.id} aria-labelledby={`fee-${key}`} data-fee-group={key} className="theme-card flex h-full scroll-mt-32 flex-col p-5 sm:p-8">
             <h3 id={`fee-${key}`} className="text-xl font-semibold text-navy">{group.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-body">{group.description}</p>
             {!monthly && <span className="mt-3 self-start rounded-md bg-[#EFF6FF] px-2.5 py-1 text-xs font-medium text-primary">{fees.labels.noAdmissionFee}</span>}

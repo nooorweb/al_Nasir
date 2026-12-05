@@ -25,7 +25,7 @@ export const site = {
     apply: "Admission Info",
     applyHref: "/admission",
     viewFees: "View fee details",
-    heroFees: "View fees",
+    heroFees: "View Fee Structure",
     explorePrograms: "Explore programs",
     learnMore: "Read more",
     programDetails: "Program details",
@@ -38,8 +38,8 @@ export const site = {
     comingSoon: "Coming soon",
     soonTag: "(Soon)",
     programLabel: "Study options",
-    programTitle: "Find your study option.",
-    programDescription: "Compare class formats, published fees and the latest program announcements.",
+    programTitle: "Explore English learning options",
+    programDescription: "Find information about local classes, hostel study, online classes, the kids program and IELTS announcements.",
     feeLabel: "Published fees",
     feeTitle: "Plan your study option",
     feeDescription: "Review the published charges and the details that are still to be announced.",
@@ -86,12 +86,11 @@ export const site = {
   pages: {
     home: {
       path: "/", title: name, label: "English learning in Chakdara", description: goal,
-      intro: "Build confidence in spoken English at Al-Nasr English Language Academy. Study in Chakdara or join us online.",
       meta: "Explore English learning options and published fees at Al-Nasr English Language Academy, Chakdara.",
       heading: "English learning at Al-Nasr",
       paragraphs: ["Al-Nasr English Language Academy is in Chakdara. Its goal is to help learners build confidence and speak English without fear."],
       programs: true,
-      highlights: ["Campus, hostel and online study", "Published one-time and monthly fees", "Admission information"],
+      highlights: ["Campus, hostel and online study", "Published one-time and monthly fees", "Admission help on WhatsApp and email"],
     },
     about: {
       path: "/about", title: "About Us", label: "Al-Nasr", description: "An English language academy in Chakdara.",

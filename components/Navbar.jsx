@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import Button from "./Button";
 import { site } from "../data/site";
 
@@ -69,10 +69,11 @@ export default function Navbar() {
     <header ref={header} onKeyDown={escape} className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur">
       <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" onClick={closeNavigation} className="flex min-w-0 items-center gap-3 text-navy" aria-label={site.name}>
-          <span aria-hidden="true" className="academy-mark" />
+          <span aria-hidden="true" className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-md bg-navy text-base font-bold text-accent">{site.initials}</span>
           <span className="min-w-0">
-            <span className="wordmark">{site.shortName}</span>
+            <span className="block text-lg font-bold leading-tight">{site.shortName}</span>
             <span className="block text-xs leading-relaxed text-body">{site.descriptor}</span>
+            <span className="block text-xs text-body">{site.location}</span>
           </span>
         </Link>
 
@@ -94,7 +95,7 @@ export default function Navbar() {
                   className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-full px-3 py-2.5 text-sm font-medium hover:bg-surface hover:text-primary ${item.children.some((child) => child.href === activePath) ? "text-primary xl:border-b-2 xl:border-primary xl:pb-1" : "text-navy"}`}
                   onClick={() => setOpenGroup(openGroup === item.id ? null : item.id)}>
                   {item.label}
-                  <span aria-hidden="true" className={`nav-chevron ${openGroup === item.id ? "rotate-180" : ""}`} />
+                  <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform motion-reduce:transition-none ${openGroup === item.id ? "rotate-180" : ""}`} />
                 </button>
                 {openGroup === item.id && (
                   <ul ref={(element) => { lists.current[item.id] = element; }} id={`navigation-${item.id}`} className="ml-3 divide-y divide-card-border border-l border-border pl-2 xl:absolute xl:left-0 xl:top-full xl:m-0 xl:min-w-[220px] xl:divide-y-0 xl:rounded-card xl:border xl:border-card-border xl:bg-white xl:p-2 xl:shadow-card">
