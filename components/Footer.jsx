@@ -11,7 +11,8 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-section sm:px-6 lg:grid-cols-[1.2fr_1.3fr_0.7fr] lg:px-8">
         <div>
-          <Link href="/" className="text-xl font-semibold text-white">{site.name}</Link>
+          <Link href="/" className="footer-brand"><span className="academy-mark" aria-hidden="true" />{site.shortName}</Link>
+          <p className="mt-4 text-sm text-white/85">{site.descriptor}, {site.location}</p>
           <p className="mt-5 max-w-md leading-relaxed text-white/85">{site.goal}</p>
         </div>
         <div>
