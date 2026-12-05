@@ -7,6 +7,16 @@ const hostelMonthly = [
 export const fees = {
   currency: "Rs.",
   totalLabel: "Monthly total",
+  monthlyUnit: "/ month",
+  labels: {
+    oneTimeAdmission: "ONE-TIME ADMISSION",
+    monthlyCharges: "MONTHLY CHARGES",
+    monthlyTuition: "MONTHLY TUITION (CHOOSE ONE)",
+    noAdmissionFee: "No admission fee",
+    admissionFee: "Admission fee",
+    paidOnce: "is paid once.",
+  },
+  ieltsAnnouncement: "IELTS: launching soon. Start date and fee to be announced.",
   groups: {
     hostel: {
       title: "Hostel",

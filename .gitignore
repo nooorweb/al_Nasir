@@ -16,6 +16,11 @@ yarn-error.log*
 # Local reference images and verification scratch files
 /Client details/
 /verification/
+# Local screenshot review packs
+/design-review/
+/design-review.zip
+/ai-review/
+/ai-review.zip
 /verification/browser-tools/
 /verification/server.pid
 /verification/server.*.log

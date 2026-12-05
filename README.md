@@ -22,4 +22,4 @@ Edit academy copy, navigation and contact details in `data/site.js`. Edit publis
 
 ## Retired files
 
-`legacy/old-site/` preserves the former implementation and assets without serving or importing them. Do not run archived scripts. Historical reports and already tracked verification artifacts remain as records. New verification artifacts, local reference material, environment files and installed dependencies are ignored.
+`legacy/old-site/` preserves the former implementation without serving or importing it. Do not run archived scripts. Unused legacy images and obsolete verification screenshots have been removed; earlier versions remain in Git history. Historical reports and remaining tracked verification records are retained. New verification artifacts, local screenshot review packs, reference material, environment files and installed dependencies are ignored.
