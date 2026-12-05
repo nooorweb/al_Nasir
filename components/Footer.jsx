@@ -4,6 +4,8 @@ import { site } from "../data/site";
 
 export default function Footer() {
   const pages = site.navigation.flatMap((item) => item.children || [item]);
+  const programs = site.navigation.find((item) => item.id === "programs");
+  const upcoming = [site.pages.gallery.path, site.pages.stories.path, site.pages.ielts.path];
 
   return (
     <footer className="site-footer">
@@ -15,14 +17,17 @@ export default function Footer() {
         <div>
           <h2 className="mb-5 text-base font-semibold text-white">{site.ui.footerPages}</h2>
           <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-            {pages.filter((page) => page.href).map((page) => <li key={page.href}><Link href={page.href} className="text-sm text-white/85">{page.label}</Link></li>)}
-            {site.ui.applyHref && <li><Link href={site.ui.applyHref} className="text-sm text-white/85">{site.ui.apply}</Link></li>}
+            {pages.filter((page) => page.href).map((page) => <li key={page.href}><Link href={page.href} className="inline-flex min-h-[44px] items-center gap-2 rounded-full py-1.5 text-sm text-white/85">
+              {page.href === site.pages.courses.path ? programs.label : page.label}
+              {upcoming.includes(page.href) && <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-xs text-white/65">{site.ui.soonTag}</span>}
+            </Link></li>)}
+            {site.ui.applyHref && <li><Link href={site.ui.applyHref} className="inline-flex min-h-[44px] items-center rounded-full py-1.5 text-sm text-white/85">{site.ui.apply}</Link></li>}
           </ul>
         </div>
         <div>
           <h2 className="mb-5 text-base font-semibold text-white">{site.ui.footerLocation}</h2>
           <p className="text-white/85">{site.location}</p>
-          <ContactDetails className="mt-5 text-sm text-white/85" />
+          <ContactDetails withIcons className="mt-5 text-sm text-white/85" />
         </div>
       </div>
       <div className="border-t border-white/15 px-4 py-5 text-center text-xs leading-relaxed text-white/80">

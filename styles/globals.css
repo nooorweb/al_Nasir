@@ -13,6 +13,9 @@
     --color-body: 85 85 85; /* #555555 */
     --color-border: 238 238 238; /* #EEEEEE */
     --color-card-border: 238 242 246; /* #EEF2F6 */
+    --color-surface-total: 255 248 230; /* #FFF8E6 */
+    --color-total-border: 245 196 81; /* #F5C451 */
+    --color-muted-text: 71 85 105; /* #475569 */
     --color-success: 16 185 129; /* existing #10B981 */
     --color-success-surface: 234 243 222; /* existing #EAF3DE */
     --color-success-text: 59 109 17; /* existing #3B6D11 */
@@ -79,9 +82,8 @@
 }
 
 :is(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 3px solid rgb(var(--color-primary));
-  outline-offset: 4px;
+  @apply outline-none ring-2 ring-primary-light ring-offset-2;
 }
-footer :is(a, button, [tabindex]):focus-visible {
-  outline-color: rgb(var(--color-accent));
+:is(.bg-hero-gradient, footer) :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  @apply ring-accent ring-offset-navy;
 }
