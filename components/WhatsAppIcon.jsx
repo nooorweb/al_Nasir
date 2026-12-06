@@ -6,7 +6,7 @@ export default function WhatsAppIcon(props) {
       viewBox="0 0 24 24"
       width="24"
       height="24"
-      fill="currentColor"
+      fill="#25D366"
       aria-hidden="true"
       focusable="false"
       {...props}
