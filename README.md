@@ -24,6 +24,8 @@ All published fee categories are included on `/courses#fees`. Fee buttons link t
 
 All ten distinct supplied photos appear in the gallery. The HEIC and WebP versions of IMG_6492 show the same photo. The homepage uses a 3:2 landscape crop for its main image; subjects remain visible in the smaller 4:3 frames.
 
+The gallery has a swipeable photo slider with previous/next buttons, thumbnails and arrow-key navigation. Clicking the main photo opens a full-size preview; Escape closes it. Slides advance on user input and respect reduced-motion preferences.
+
 | Client original | Published crop | Additional placement |
 | --- | --- | --- |
 | IMG_6119.webp | academy-leadership.webp | About (identities and roles are unconfirmed) |

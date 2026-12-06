@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import useEmblaCarousel from "embla-carousel-react";
+import { useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 
 const photos = [
@@ -76,61 +78,157 @@ const photos = [
 ];
 
 export default function AcademyGallery() {
-  const [activeIdx, setActiveIdx] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const galleryRef = useRef(null);
+  const previewRef = useRef(null);
+  const reducedMotion = useReducedMotion();
+  const [sliderRef, slider] = useEmblaCarousel({
+    loop: true,
+    duration: reducedMotion ? 0 : 25,
+  });
 
   useEffect(() => {
-    if (activeIdx === null) return undefined;
-    const onKeyDown = (event) => {
-      if (event.key === "Escape") setActiveIdx(null);
-      if (event.key === "ArrowRight") setActiveIdx((prev) => (prev + 1) % photos.length);
-      if (event.key === "ArrowLeft")
-        setActiveIdx((prev) => (prev - 1 + photos.length) % photos.length);
+    if (!slider) return;
+    const syncSelection = () => setActiveIndex(slider.selectedScrollSnap());
+    syncSelection();
+    slider.on("select", syncSelection).on("reInit", syncSelection);
+    return () => {
+      slider.off("select", syncSelection).off("reInit", syncSelection);
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeIdx]);
+  }, [slider]);
 
-  const current = activeIdx !== null ? photos[activeIdx] : null;
+  useEffect(() => {
+    if (!previewOpen) return;
+    const dialog = previewRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      galleryRef.current?.focus({ preventScroll: true });
+    };
+  }, [previewOpen]);
+
+  const current = photos[activeIndex];
+  const onArrowKey = (event) => {
+    if (!slider || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    if (!previewOpen) event.currentTarget.focus({ preventScroll: true });
+    const jump = previewOpen || Boolean(reducedMotion);
+    if (event.key === "ArrowLeft") slider.scrollPrev(jump);
+    else slider.scrollNext(jump);
+  };
 
   return (
     <>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {photos.map((photo, index) => (
-          <figure key={photo.src} className="theme-card card-hover group flex flex-col overflow-hidden">
+      <section
+        ref={galleryRef}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Academy photo slideshow"
+        tabIndex={0}
+        onKeyDown={onArrowKey}
+        className="mt-8 scroll-mt-24 rounded-2xl"
+      >
+        <div ref={sliderRef} className="overflow-hidden rounded-2xl bg-navy-deep" style={{ touchAction: "pan-y pinch-zoom" }}>
+          <div className="flex">
+            {photos.map((photo, index) => (
+              <div
+                key={photo.src}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${photos.length}`}
+                aria-hidden={index !== activeIndex}
+                className="min-w-0 flex-[0_0_100%]"
+              >
+                <button
+                  type="button"
+                  tabIndex={index === activeIndex ? 0 : -1}
+                  onClick={() => setPreviewOpen(true)}
+                  aria-label={`Open full view: ${photo.caption}`}
+                  className="group relative block aspect-[4/3] max-h-[calc(100svh-17rem)] w-full overflow-hidden sm:aspect-[3/2]"
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.detail}
+                    fill
+                    sizes="(min-width: 1280px) 1216px, 100vw"
+                    loading={index === 0 ? "eager" : "lazy"}
+                    draggable={false}
+                    className="object-contain"
+                  />
+                  <span className="absolute bottom-4 right-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy/85 text-white transition-colors group-hover:bg-primary">
+                    <Expand aria-hidden="true" className="h-5 w-5" />
+                  </span>
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            disabled={!slider}
+            onClick={() => slider?.scrollPrev(Boolean(reducedMotion))}
+            aria-label="Previous photo"
+            className="btn-secondary min-h-[44px] gap-1.5 px-4 disabled:opacity-40"
+          >
+            <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+            <span>Previous</span>
+          </button>
+          <span role="status" aria-live="polite" aria-atomic="true" className="text-sm font-semibold tabular-nums text-navy">
+            <span className="sr-only">Photo </span>{activeIndex + 1} / {photos.length}
+          </span>
+          <button
+            type="button"
+            disabled={!slider}
+            onClick={() => slider?.scrollNext(Boolean(reducedMotion))}
+            aria-label="Next photo"
+            className="btn-secondary min-h-[44px] gap-1.5 px-4 disabled:opacity-40"
+          >
+            <span>Next</span>
+            <ChevronRight aria-hidden="true" className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div role="group" aria-label="Choose a gallery photo" className="mt-5 flex gap-3 overflow-x-auto px-1 pb-3 pt-1">
+          {photos.map((photo, index) => (
             <button
+              key={photo.src}
               type="button"
-              onClick={() => setActiveIdx(index)}
-              aria-label={`Open full view: ${photo.caption}`}
-              className="relative block overflow-hidden bg-linen text-left"
+              disabled={!slider}
+              onClick={() => slider?.scrollTo(index, Boolean(reducedMotion))}
+              aria-label={`Show photo ${index + 1}: ${photo.caption}`}
+              aria-pressed={index === activeIndex}
+              className={`relative h-[72px] w-24 flex-shrink-0 overflow-hidden rounded-lg transition-opacity ${index === activeIndex ? "ring-2 ring-primary ring-offset-2 ring-offset-surface" : "opacity-60 hover:opacity-100"}`}
             >
               <Image
                 src={photo.src}
-                alt={photo.detail}
-                width={photo.width}
-                height={photo.height}
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
+                alt=""
+                fill
+                sizes="96px"
+                className="object-cover"
               />
-              <span className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy/85 text-white opacity-90 shadow-sm transition-opacity group-hover:opacity-100">
-                <Expand aria-hidden="true" className="h-4 w-4" />
-              </span>
             </button>
-          </figure>
-        ))}
-      </div>
+          ))}
+        </div>
+      </section>
 
-      {current && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={current.caption}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy-deep/90 p-4 backdrop-blur-sm"
-          onClick={() => setActiveIdx(null)}
-        >
-          <div
-            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-navy text-white shadow-editorial"
-            onClick={(e) => e.stopPropagation()}
-          >
+      <dialog
+        ref={previewRef}
+        aria-label={current.caption}
+        onCancel={() => setPreviewOpen(false)}
+        onKeyDown={onArrowKey}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setPreviewOpen(false);
+        }}
+        className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl border border-white/15 bg-navy p-0 text-white shadow-editorial backdrop:bg-navy-deep/90 backdrop:backdrop-blur-sm"
+      >
+        {previewOpen && (
+          <div>
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
               <div>
                 <p className="font-heading text-base font-bold text-white">{current.caption}</p>
@@ -138,9 +236,9 @@ export default function AcademyGallery() {
               </div>
               <button
                 type="button"
-                onClick={() => setActiveIdx(null)}
+                onClick={() => setPreviewOpen(false)}
                 aria-label="Close photo preview"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white hover:text-navy"
+                className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white hover:text-navy"
               >
                 <X aria-hidden="true" className="h-5 w-5" />
               </button>
@@ -152,25 +250,25 @@ export default function AcademyGallery() {
                 alt={current.detail}
                 width={current.width}
                 height={current.height}
-                className="mx-auto max-h-[70vh] w-auto object-contain"
+                className="mx-auto max-h-[60dvh] w-auto object-contain"
               />
             </div>
 
             <div className="flex items-center justify-between border-t border-white/10 px-5 py-3">
               <button
                 type="button"
-                onClick={() => setActiveIdx((activeIdx - 1 + photos.length) % photos.length)}
+                onClick={() => slider?.scrollPrev(true)}
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 px-4 text-sm font-semibold text-white hover:bg-white hover:text-navy"
               >
                 <ChevronLeft aria-hidden="true" className="h-4 w-4" />
                 <span>Previous</span>
               </button>
-              <span className="font-mono text-xs text-white/70">
-                {activeIdx + 1} / {photos.length}
+              <span role="status" aria-live="polite" className="text-xs tabular-nums text-white/70">
+                {activeIndex + 1} / {photos.length}
               </span>
               <button
                 type="button"
-                onClick={() => setActiveIdx((activeIdx + 1) % photos.length)}
+                onClick={() => slider?.scrollNext(true)}
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 px-4 text-sm font-semibold text-white hover:bg-white hover:text-navy"
               >
                 <span>Next</span>
@@ -178,8 +276,8 @@ export default function AcademyGallery() {
               </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </>
   );
 }
