@@ -329,14 +329,7 @@ export default function HomeContent() {
               <Button href={site.ui.feesHref} variant="secondary" className="min-h-[48px]">
                 {site.ui.viewFees}
               </Button>
-              {site.contact.whatsapp && (
-                <a
-                  href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`}
-                  className="inline-flex min-h-[48px] items-center px-3 text-sm font-semibold text-primary underline-offset-4 hover:text-navy hover:underline"
-                >
-                  {site.ui.askWhatsApp}
-                </a>
-              )}
+             
             </div>
           </div>
 
