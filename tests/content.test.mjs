@@ -39,12 +39,19 @@ test("online and kids charges never acquire an admission fee or an invented amou
 
 test("all requested routes are in the content source and navigation destinations exist", () => {
   const routes = Object.values(site.pages).map((page) => page.path);
-  assert.deepEqual([...routes].sort(), ["/", "/about", "/our-academy", "/hostel", "/courses", "/fees", "/online-classes", "/female-classes", "/ielts", "/success-stories", "/gallery", "/contact", "/admission"].sort());
+  assert.deepEqual([...routes].sort(), ["/", "/about", "/our-academy", "/hostel", "/courses", "/online-classes", "/female-classes", "/ielts", "/success-stories", "/gallery", "/contact", "/admission"].sort());
   const links = site.navigation.flatMap((item) => item.children || [item]);
-  for (const link of [...links, ...site.programs, { href: site.ui.applyHref }]) {
+  for (const link of [...links, ...site.programs, { href: site.ui.applyHref }, { href: site.ui.feesHref }]) {
     assert.ok(routes.includes(link.href.split("#")[0]), link.href);
   }
   assert.ok(Object.values(site.pages).every((page) => page.title && page.meta && page.description && page.paragraphs.length));
+});
+
+test("courses include every published fee category and replace the standalone fees page", () => {
+  assert.deepEqual([...site.pages.courses.feeGroups].sort(), Object.keys(fees.groups).sort());
+  assert.equal(Object.hasOwn(site.pages, "fees"), false);
+  assert.equal(site.ui.feesHref, "/courses#fees");
+  assert.ok(site.navigation.flatMap((item) => item.children || [item]).every((link) => link.href !== "/fees"));
 });
 
 test("client-provided contacts are published and unprovided details remain absent", () => {

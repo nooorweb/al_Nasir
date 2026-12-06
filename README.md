@@ -20,6 +20,8 @@ npm run build
 
 Edit academy copy, navigation and contact details in `data/site.js`. Edit published charges and announcements in `data/fees.js`. Contact links are hidden when their values are empty. The admission form prepares a WhatsApp enquiry for the visitor to review and send; it does not store applications or confirm admission. Optimized academy photos are in `public/images/`; full-resolution client originals remain in the ignored local `Client details/` folder.
 
+All published fee categories are included on `/courses#fees`. Fee buttons link to that section; the retired `/fees` URL permanently redirects there.
+
 All ten distinct supplied photos appear in the gallery. The HEIC and WebP versions of IMG_6492 show the same photo. The homepage uses a 3:2 landscape crop for its main image; subjects remain visible in the smaller 4:3 frames.
 
 | Client original | Published crop | Additional placement |

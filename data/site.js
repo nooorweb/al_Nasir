@@ -28,6 +28,7 @@ export const site = {
     apply: "Apply for Admission",
     applyHref: "/admission",
     viewFees: "View fee details",
+    feesHref: "/courses#fees",
     heroFees: "View Fee Structure",
     explorePrograms: "Explore programs",
     learnMore: "Read more",
@@ -75,7 +76,6 @@ export const site = {
       ],
     },
     { label: "Hostel", href: "/hostel" },
-    { label: "Fees", href: "/fees" },
     { label: "Contact", href: "/contact" },
   ],
   programs: [
@@ -119,18 +119,11 @@ export const site = {
     },
     courses: {
       path: "/courses", title: "Courses & Programs", label: "English learning", description: "Explore physical and online English learning for adults and children.",
-      meta: "Explore local, hostel, online and kids English study options and IELTS announcements at Al-Nasr, Chakdara.",
+      meta: "Explore local, hostel, online and kids English courses, published fees and IELTS announcements at Al-Nasr, Chakdara.",
       heading: "Find a study option",
-      paragraphs: ["Use the program pages to review the available information and published charges for each study option."],
-      programs: true, feeGroups: ["kids"],
+      paragraphs: ["Explore our English learning programs and compare their fees below. One-time admission charges, monthly fees and course packages are listed separately."],
+      programs: true, feeGroups: ["local", "hostel", "online", "kids"],
       sections: [{ heading: "One-year English course for kids", paragraphs: ["Our special one-year English language course for children is divided into four phases, each lasting three months. The first three-month fee is Rs. 10,000. Fees for phases 2, 3 and 4 and further payment details will be announced."] }],
-    },
-    fees: {
-      path: "/fees", title: "Fee Structure", label: "Published charges", description: "One-time fees, monthly charges, packages and phase announcements.",
-      meta: "Review the published hostel, local, online and kids English fees at Al-Nasr English Language Academy, Chakdara.",
-      heading: "Fees by study option",
-      paragraphs: ["One-time and recurring charges are listed separately. Fees that have not been announced are marked accordingly."],
-      feeGroups: ["hostel", "local", "online", "kids"],
     },
     online: {
       path: "/online-classes", title: "Online Classes", label: "Online study", description: "Published online English study packages.",

@@ -157,7 +157,7 @@ export default function FeeStructure({ groups, showAnnouncement = false }) {
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </Button>
               )}
-              <Button href={site.pages.fees.path} variant="secondary" className="min-h-[48px] w-full">
+              <Button href={site.ui.feesHref} variant="secondary" className="min-h-[48px] w-full">
                 {site.ui.viewFees}
               </Button>
             </div>

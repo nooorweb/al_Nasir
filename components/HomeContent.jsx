@@ -129,7 +129,7 @@ export default function HomeContent() {
               className="mb-0"
             />
             <div className="flex flex-shrink-0 items-center gap-3">
-              <Button href={site.pages.fees.path} variant="secondary" className="min-h-[44px]">
+              <Button href={site.ui.feesHref} variant="secondary" className="min-h-[44px]">
                 {site.ui.viewFees}
               </Button>
             </div>
@@ -326,7 +326,7 @@ export default function HomeContent() {
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </Button>
               )}
-              <Button href={site.pages.fees.path} variant="secondary" className="min-h-[48px]">
+              <Button href={site.ui.feesHref} variant="secondary" className="min-h-[48px]">
                 {site.ui.viewFees}
               </Button>
               {site.contact.whatsapp && (

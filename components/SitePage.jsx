@@ -30,7 +30,6 @@ export default function SitePage({ page }) {
   const isAcademy = page.path === site.pages.academy.path;
   const isHostel = page.path === site.pages.hostel.path;
   const isCourses = page.path === site.pages.courses.path;
-  const isFees = page.path === site.pages.fees.path;
   const isOnline = page.path === site.pages.online.path;
   const isFemale = page.path === site.pages.female.path;
   const isIelts = page.path === site.pages.ielts.path;
@@ -64,7 +63,7 @@ export default function SitePage({ page }) {
                   </div>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <Button href={site.pages.courses.path}>{site.ui.explorePrograms}</Button>
-                    <Button href={site.pages.fees.path} variant="secondary">
+                    <Button href={site.ui.feesHref} variant="secondary">
                       {site.ui.viewFees}
                     </Button>
                   </div>
@@ -207,24 +206,6 @@ export default function SitePage({ page }) {
                   </div>
                 )}
 
-                {/* Quick jump pills on /fees */}
-                {isFees && (
-                  <nav
-                    aria-label="Fee categories"
-                    className="mt-8 flex flex-wrap items-center gap-2.5 border-y border-border py-4"
-                  >
-                    {page.feeGroups.map((key) => (
-                      <a
-                        key={key}
-                        href={`#${fees.groups[key].id || `fee-card-${key}`}`}
-                        className="inline-flex min-h-[44px] items-center rounded-full border border-card-border bg-white px-4 py-2 text-sm font-semibold text-navy transition-colors hover:border-primary hover:text-primary"
-                      >
-                        {fees.groups[key].title}
-                      </a>
-                    ))}
-                  </nav>
-                )}
-
                 {/* Specialized interactive diagrams per route */}
                 {isHostel && (
                   <div className="mt-10">
@@ -311,7 +292,7 @@ export default function SitePage({ page }) {
                       ))}
                     </div>
                     <div className="mt-8 flex flex-wrap gap-3">
-                      <Button href={site.pages.fees.path} variant="secondary">
+                      <Button href={site.ui.feesHref} variant="secondary">
                         {site.ui.viewFees}
                       </Button>
                       <Button href={site.ui.applyHref}>{site.ui.apply}</Button>
@@ -320,13 +301,33 @@ export default function SitePage({ page }) {
                 )}
 
                 {page.feeGroups && (
-                  <section className="mt-12" aria-label={site.ui.feeLabel}>
-                    {!isFees && (
-                      <h2 className="mb-6 font-heading text-2xl font-bold text-navy sm:text-3xl">
-                        Fee structure
-                      </h2>
+                  <section id="fees" className="mt-12 scroll-mt-28" aria-label={site.ui.feeLabel}>
+                    <h2 className="mb-6 font-heading text-2xl font-bold text-navy sm:text-3xl">
+                      {isCourses ? "Course fees" : "Fee structure"}
+                    </h2>
+                    {isCourses && (
+                      <>
+                        <p className="mb-5 max-w-3xl text-base leading-relaxed text-body">
+                          Compare one-time admission charges, monthly fees and course packages.
+                          Unannounced fees are marked below.
+                        </p>
+                        <nav
+                          aria-label="Fee categories"
+                          className="mb-6 flex flex-wrap items-center gap-2.5 border-y border-border py-4"
+                        >
+                          {page.feeGroups.map((key) => (
+                            <a
+                              key={key}
+                              href={`#${fees.groups[key].id || `fee-card-${key}`}`}
+                              className="inline-flex min-h-[44px] items-center rounded-full border border-card-border bg-white px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary hover:text-navy"
+                            >
+                              {fees.groups[key].title}
+                            </a>
+                          ))}
+                        </nav>
+                      </>
                     )}
-                    <FeeStructure groups={page.feeGroups} showAnnouncement={isFees} />
+                    <FeeStructure groups={page.feeGroups} showAnnouncement={isCourses} />
                   </section>
                 )}
 

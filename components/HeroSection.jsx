@@ -80,7 +80,7 @@ export default function HeroSection() {
               </Button>
             )}
             <Link
-              href={site.pages.fees.path}
+              href={site.ui.feesHref}
               className="btn-secondary min-h-[48px] w-full px-6 py-3.5 text-base sm:w-auto"
             >
               {site.ui.heroFees}
