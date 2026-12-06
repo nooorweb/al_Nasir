@@ -105,12 +105,12 @@ export default function HomeContent() {
 
           <div className="relative overflow-hidden rounded-2xl border border-card-border bg-linen shadow-card">
             <Image
-              src="/images/academy-activities.webp"
+              src="/images/campus-immersion-landscape.webp"
               alt="Students practicing English speaking together in the Chakdara campus courtyard"
-              width={900}
-              height={1200}
+              width={1440}
+              height={960}
               sizes="(min-width: 1024px) 42vw, 100vw"
-              className="aspect-[4/4] w-full object-cover object-center"
+              className="aspect-[3/2] w-full object-cover"
             />
           </div>
         </div>

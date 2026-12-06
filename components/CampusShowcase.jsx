@@ -10,15 +10,15 @@ const chapters = [
     title: "Live Speaking Practice",
     summary:
       "Students take the microphone in front of peers to build stage confidence and eliminate hesitation.",
-    src: "/images/speaking-practice.webp",
-    alt: "Instructor passing microphone to a student during classroom speaking practice",
+    src: "/images/whiteboard-session.webp",
+    alt: "Instructor speaking into a microphone beside the classroom whiteboard",
   },
   {
     id: "classroom",
     title: "Structured Classroom Coaching",
     summary:
       "Guided daily instruction in Chakdara focused on clear spoken structure, vocabulary, and everyday expression.",
-    src: "/images/academy-classroom.webp",
+    src: "/images/classroom-lesson-landscape.webp",
     alt: "English instructor leading a speaking lesson in front of the academy whiteboard",
   },
   {
@@ -26,7 +26,7 @@ const chapters = [
     title: "Youth & Kids Speaking Circles",
     summary:
       "Dedicated small-group speaking sessions for children in our four-phase one-year English program.",
-    src: "/images/student-learning.webp",
+    src: "/images/kids-speaking-landscape.webp",
     alt: "Young learners practicing English together in small groups at Al-Nasr",
   },
   {
@@ -34,7 +34,7 @@ const chapters = [
     title: "Campus Immersion Activities",
     summary:
       "Peer-to-peer dialogue circles across the Chakdara campus where English is practiced outside textbooks.",
-    src: "/images/academy-activities.webp",
+    src: "/images/courtyard-landscape.webp",
     alt: "Students gathered in speaking circles across the Al-Nasr courtyard",
   },
 ];
@@ -124,10 +124,10 @@ export default function CampusShowcase() {
                 <Image
                   src={current.src}
                   alt={current.alt}
-                  width={900}
-                  height={1200}
+                  width={current.id === "speaking" || current.id === "kids" ? 1200 : 1440}
+                  height={current.id === "speaking" || current.id === "kids" ? 900 : 960}
                   sizes="(min-width: 1024px) 48vw, 100vw"
-                  className="aspect-[4/4.3] w-full object-cover object-top sm:aspect-[4/3.6]"
+                  className="aspect-[4/3] w-full object-cover"
                 />
               </motion.div>
             </AnimatePresence>

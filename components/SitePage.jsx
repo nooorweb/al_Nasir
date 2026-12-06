@@ -91,7 +91,7 @@ export default function SitePage({ page }) {
               <>
                 <div
                   className={
-                    isAbout || isAcademy
+                    isAbout || isAcademy || isOnline
                       ? "grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr]"
                       : "max-w-3xl"
                   }
@@ -163,12 +163,12 @@ export default function SitePage({ page }) {
                   {isAbout && (
                     <div className="overflow-hidden rounded-2xl border border-card-border bg-linen shadow-card">
                       <Image
-                        src="/images/academy-activities.webp"
-                        alt="Students practicing English together in the Al-Nasr Chakdara courtyard"
-                        width={900}
-                        height={1200}
+                        src="/images/academy-leadership.webp"
+                        alt="Two men standing outdoors beneath trees in the academy photo collection"
+                        width={1200}
+                        height={900}
                         sizes="(min-width: 1024px) 38vw, 100vw"
-                        className="aspect-[4/4.2] w-full object-cover object-center"
+                        className="aspect-[4/3] w-full object-cover"
                       />
                     </div>
                   )}
@@ -176,12 +176,24 @@ export default function SitePage({ page }) {
                   {isAcademy && (
                     <div className="overflow-hidden rounded-2xl border border-card-border bg-linen shadow-card">
                       <Image
-                        src="/images/speaking-practice.webp"
-                        alt="Speaking practice session in an Al-Nasr classroom"
-                        width={900}
-                        height={1200}
+                        src="/images/instructor-mentoring.webp"
+                        alt="Instructor explaining a lesson to students beside the classroom whiteboard"
+                        width={1200}
+                        height={900}
                         sizes="(min-width: 1024px) 38vw, 100vw"
-                        className="aspect-[4/4.2] w-full object-cover object-top"
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                    </div>
+                  )}
+                  {isOnline && (
+                    <div className="overflow-hidden rounded-2xl border border-card-border bg-linen shadow-card">
+                      <Image
+                        src="/images/online-lesson-recording.webp"
+                        alt="Instructor recording an English lesson with a phone, microphone and studio light"
+                        width={1200}
+                        height={900}
+                        sizes="(min-width: 1024px) 38vw, 100vw"
+                        className="aspect-[4/3] w-full object-cover"
                       />
                     </div>
                   )}

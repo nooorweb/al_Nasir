@@ -120,13 +120,13 @@ export default function HeroSection() {
               className="group relative block overflow-hidden rounded-2xl border border-card-border bg-linen shadow-editorial"
             >
               <Image
-                src="/images/speaking-practice.webp"
+                src="/images/hero-speaking-landscape.webp"
                 alt="Instructor handing microphone to a student for live English speaking practice at Al-Nasr"
-                width={900}
-                height={1200}
+                width={1440}
+                height={960}
                 priority
                 sizes="(min-width: 1024px) 42vw, (min-width: 640px) 75vw, 100vw"
-                className="aspect-[4/4.2] w-full object-cover object-[50%_22%] transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
+                className="aspect-[3/2] w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
               />
             </Link>
 
@@ -134,15 +134,15 @@ export default function HeroSection() {
             <Link
               href="/courses#kids"
               aria-label="Explore the kids English speaking circles and one-year course"
-              className="group relative z-10 mt-4 block w-full overflow-hidden rounded-2xl border-4 border-surface bg-white shadow-floating sm:absolute sm:bottom-0 sm:left-0 sm:mt-0 sm:w-[46%]"
+              className="group relative z-10 mt-4 block w-2/3 overflow-hidden rounded-2xl border-4 border-surface bg-white shadow-floating sm:-mt-10 sm:w-[46%]"
             >
               <Image
-                src="/images/student-learning.webp"
+                src="/images/kids-speaking-landscape.webp"
                 alt="Young students seated in speaking circles beneath the academy mural: Your journey to fluency starts here"
-                width={900}
-                height={1200}
-                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 100vw"
-                className="aspect-[4/3] w-full object-cover object-center transition-transform duration-500 ease-editorial group-hover:scale-[1.03] sm:aspect-[4/4]"
+                width={1200}
+                height={900}
+                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 67vw"
+                className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
               />
             </Link>
           </div>

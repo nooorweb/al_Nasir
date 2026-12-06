@@ -4,32 +4,74 @@ import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 
 const photos = [
   {
-    src: "/images/speaking-practice.webp",
+    src: "/images/hero-speaking-landscape.webp",
     caption: "Classroom speaking practice",
     detail: "Students practice speaking directly with a microphone in front of peers.",
-    width: 900,
-    height: 1200,
+    width: 1440,
+    height: 960,
   },
   {
-    src: "/images/academy-classroom.webp",
+    src: "/images/classroom-lesson-landscape.webp",
     caption: "English classes at Al-Nasr",
     detail: "Instructor-led lessons in Chakdara focused on clear spoken expression.",
-    width: 900,
-    height: 1200,
+    width: 1440,
+    height: 960,
   },
   {
-    src: "/images/student-learning.webp",
+    src: "/images/kids-speaking-landscape.webp",
     caption: "Students learning together",
     detail: "Small-group speaking exercises for youth and children.",
-    width: 900,
-    height: 1200,
+    width: 1200,
+    height: 900,
   },
   {
-    src: "/images/academy-activities.webp",
+    src: "/images/courtyard-landscape.webp",
     caption: "Academy activities with students",
     detail: "Courtyard group discussions building everyday speaking fluency.",
-    width: 900,
-    height: 1200,
+    width: 1440,
+    height: 960,
+  },
+  {
+    src: "/images/campus-immersion-landscape.webp",
+    caption: "Campus dialogue groups",
+    detail: "Students gathered in small groups across the open courtyard.",
+    width: 1440,
+    height: 960,
+  },
+  {
+    src: "/images/instructor-mentoring.webp",
+    caption: "Instructor-led coaching",
+    detail: "An instructor explaining a lesson beside the whiteboard.",
+    width: 1200,
+    height: 900,
+  },
+  {
+    src: "/images/whiteboard-session.webp",
+    caption: "Speaking at the whiteboard",
+    detail: "An instructor using a microphone during a classroom lesson.",
+    width: 1200,
+    height: 900,
+  },
+  {
+    src: "/images/reading-coaching.webp",
+    caption: "Guided classroom practice",
+    detail: "An instructor with an open book leading a seated class.",
+    width: 1200,
+    height: 900,
+  },
+  {
+    src: "/images/online-lesson-recording.webp",
+    caption: "Recording an English lesson",
+    detail: "An instructor with a phone, microphone and studio light beside the whiteboard.",
+    width: 1200,
+    height: 900,
+  },
+  {
+    src: "/images/academy-leadership.webp",
+    caption: "Academy photo collection",
+    detail: "Two men standing outdoors beneath trees.",
+    width: 1200,
+    height: 900,
   },
 ];
 
@@ -63,20 +105,16 @@ export default function AcademyGallery() {
             >
               <Image
                 src={photo.src}
-                alt={photo.caption}
+                alt={photo.detail}
                 width={photo.width}
                 height={photo.height}
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                className="aspect-[3/4] w-full object-cover object-top transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
+                className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
               />
               <span className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy/85 text-white opacity-90 shadow-sm transition-opacity group-hover:opacity-100">
                 <Expand aria-hidden="true" className="h-4 w-4" />
               </span>
             </button>
-            <figcaption className="flex-1 p-4">
-              <p className="font-heading text-base font-bold text-navy">{photo.caption}</p>
-              <p className="mt-1 text-xs leading-relaxed text-body">{photo.detail}</p>
-            </figcaption>
           </figure>
         ))}
       </div>
@@ -111,7 +149,7 @@ export default function AcademyGallery() {
             <div className="relative bg-navy-deep">
               <Image
                 src={current.src}
-                alt={current.caption}
+                alt={current.detail}
                 width={current.width}
                 height={current.height}
                 className="mx-auto max-h-[70vh] w-auto object-contain"
