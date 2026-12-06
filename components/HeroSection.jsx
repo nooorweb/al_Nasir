@@ -3,7 +3,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Button from "./Button";
-import { ChakdaraStamp, ImmersionSeal } from "./AcademyStickers";
+import { ImmersionSeal } from "./AcademyStickers";
 import { site } from "../data/site";
 
 export default function HeroSection() {
@@ -36,11 +36,9 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-          <ChakdaraStamp label="Chakdara · Physical, Hostel & Online" />
-
           <h1
             id="page-title"
-            className="mt-4 font-heading text-[32px] font-extrabold leading-[1.06] tracking-[-0.03em] text-navy sm:mt-5 sm:text-[46px] lg:text-[56px]"
+            className="font-heading text-[32px] font-extrabold leading-[1.06] tracking-[-0.03em] text-navy sm:text-[46px] lg:text-[56px]"
           >
             Learn English, Build Confidence, and{" "}
             <span className="relative inline-block text-primary">
