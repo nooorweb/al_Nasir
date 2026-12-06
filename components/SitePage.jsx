@@ -1,7 +1,8 @@
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, ShieldCheck, Sparkles } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 import AcademyGallery from "./AcademyGallery";
 import AdmissionForm from "./AdmissionForm";
 import Button from "./Button";
@@ -350,7 +351,7 @@ export default function SitePage({ page }) {
                           variant="secondary"
                           className="min-h-[48px]"
                         >
-                          <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                          <WhatsAppIcon className="h-4 w-4" />
                           <span>{site.ui.whatsapp}</span>
                         </Button>
                       )}

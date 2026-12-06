@@ -2,7 +2,7 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import { MessageCircle } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 import { site } from "../data/site";
 
 export default function Layout({ children }) {
@@ -38,7 +38,7 @@ export default function Layout({ children }) {
           title="Contact Al-Nasr on WhatsApp"
           className="fixed bottom-5 right-5 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-navy text-accent shadow-floating transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary hover:text-white"
         >
-          <MessageCircle aria-hidden="true" className="h-5 w-5" />
+          <WhatsAppIcon className="h-5 w-5" />
         </a>
       )}
     </div>

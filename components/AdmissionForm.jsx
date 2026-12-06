@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { AlertCircle, ArrowRight, MessageCircle } from "lucide-react";
+import { AlertCircle, ArrowRight } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 import Button from "./Button";
 import { site } from "../data/site";
 import { createAdmissionUrl, studyOptions } from "../utils/admission";
@@ -129,7 +130,7 @@ export default function AdmissionForm() {
             size="lg"
             className="min-h-[48px] w-full whitespace-normal px-6 py-3 sm:w-auto"
           >
-            <MessageCircle aria-hidden="true" className="h-4 w-4 flex-shrink-0" />
+            <WhatsAppIcon className="h-4 w-4 flex-shrink-0" />
             <span>Review enquiry in WhatsApp</span>
             <ArrowRight aria-hidden="true" className="h-4 w-4 flex-shrink-0" />
           </Button>

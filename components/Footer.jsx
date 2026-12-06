@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 import BrandMark from "./BrandMark";
 import Button from "./Button";
 import ContactDetails from "./ContactDetails";
@@ -35,7 +36,7 @@ export default function Footer() {
                 href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`}
                 className="btn-base min-h-[48px] border border-white/25 bg-white/5 text-white hover:border-white hover:bg-white hover:text-navy"
               >
-                <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                <WhatsAppIcon className="h-4 w-4" />
                 <span>{site.ui.askWhatsApp}</span>
               </a>
             )}

@@ -1,4 +1,5 @@
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 import Button from "./Button";
 import { LaunchNoticeBadge } from "./AcademyStickers";
 import { fees, formatFee } from "../data/fees";
@@ -185,7 +186,7 @@ export default function FeeStructure({ groups, showAnnouncement = false }) {
                 variant="secondary"
                 className="min-h-[48px] w-full sm:w-auto"
               >
-                <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                <WhatsAppIcon className="h-4 w-4" />
                 <span>{site.ui.whatsapp}</span>
               </Button>
             )}

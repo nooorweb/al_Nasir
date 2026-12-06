@@ -1,4 +1,5 @@
-import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 import { site } from "../data/site";
 
 export default function ContactDetails({ className = "", withIcons = false }) {
@@ -13,7 +14,7 @@ export default function ContactDetails({ className = "", withIcons = false }) {
       label: ui.whatsapp,
       value: contact.whatsapp,
       href: contact.whatsapp ? `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}` : "",
-      icon: MessageCircle,
+      icon: WhatsAppIcon,
       hint: "Fastest response for admissions & fee questions",
     },
     {
