@@ -29,3 +29,7 @@ yarn-error.log*
 /verification/*-second.*
 /verification/*-carousel-check.*
 /verification/theme-build-*.log
+
+# Local skill review caches and screenshots
+/.impeccable/
+/.taste-skill/
