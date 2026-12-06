@@ -1,18 +1,25 @@
 import "../styles/globals.css";
 import Layout from "../components/Layout";
-import { Lexend } from "next/font/google";
+import { Bricolage_Grotesque, Lexend } from "next/font/google";
 import { MotionConfig } from "framer-motion";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-bricolage",
+});
 
 const lexend = Lexend({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-lexend",
 });
 
 export default function App({ Component, pageProps }) {
   return (
-    <div className={`${lexend.variable} font-sans`}>
+    <div className={`${bricolage.variable} ${lexend.variable} font-sans`}>
       <MotionConfig reducedMotion="user">
         <Layout>
           <Component {...pageProps} />
@@ -21,5 +28,3 @@ export default function App({ Component, pageProps }) {
     </div>
   );
 }
-
-
