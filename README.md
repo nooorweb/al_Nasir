@@ -39,6 +39,8 @@ All ten distinct supplied photos appear in the gallery. The HEIC and WebP versio
 
 The Rs. 2,000 morning or afternoon option is a confirmed monthly fee for one daily session. The existing +92 323 8005530 number is for WhatsApp only; the academy will provide a separate phone number. The exact address/Google Maps pin, social profiles, hostel media and student testimonials are still pending. IELTS retains the supplied December announcement without inventing a start date or year.
 
+The footer embeds the client-supplied Google Maps overview of Chakdara with an external map link. Edit the embed URL in `site.contact.mapEmbed`. It shows the area while the academy's exact pin is pending.
+
 ## Retired files
 
 `legacy/old-site/` preserves the former implementation without serving or importing it. Do not run archived scripts. Unused legacy images and obsolete verification screenshots have been removed; earlier versions remain in Git history. Historical reports and remaining tracked verification records are retained. New verification artifacts, local screenshot review packs, reference material, environment files and installed dependencies are ignored.

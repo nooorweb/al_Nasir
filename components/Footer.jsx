@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
 import BrandMark from "./BrandMark";
 import Button from "./Button";
@@ -10,6 +10,8 @@ export default function Footer() {
   const pages = site.navigation.flatMap((item) => item.children || [item]);
   const programs = site.navigation.find((item) => item.id === "programs");
   const upcoming = [site.pages.stories.path, site.pages.ielts.path];
+  const mapQuery = encodeURIComponent(`${site.location}, Pakistan`);
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
   return (
     <footer className="site-footer bg-navy-architectural">
@@ -44,7 +46,7 @@ export default function Footer() {
         </div>
 
         {/* Main directory */}
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_1.45fr_0.85fr]">
+        <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr_1.2fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-3.5 text-white">
               <BrandMark variant="light" className="h-11 w-11 flex-shrink-0" />
@@ -101,8 +103,36 @@ export default function Footer() {
             <h2 className="mb-4 font-heading text-base font-bold text-white">
               {site.ui.footerLocation}
             </h2>
-            <p className="text-sm font-semibold text-accent">{site.location}, Pakistan</p>
-            <ContactDetails withIcons className="mt-4 text-sm text-white/85" />
+            <div className="flex items-center gap-2 text-accent">
+              <MapPin aria-hidden="true" className="h-4 w-4 flex-shrink-0" />
+              <p className="text-sm font-semibold">{site.location}, Pakistan</p>
+            </div>
+            <div className="mt-4 overflow-hidden rounded-xl border border-white/15 bg-surface shadow-floating">
+              <iframe
+                src={site.contact.mapEmbed}
+                title={`Google Maps overview of ${site.location}, Pakistan`}
+                width="400"
+                height="240"
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="block h-60 w-full border-0"
+              />
+            </div>
+            <a
+              href={mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex min-h-[44px] items-center gap-2 rounded-lg text-sm font-semibold text-accent underline-offset-4 transition-colors hover:text-white hover:underline"
+            >
+              <span>Open Google Maps</span>
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+            <p className="mt-1 text-xs leading-relaxed text-white/75">
+              Chakdara area map. Contact us for the academy&apos;s exact pin before visiting.
+            </p>
+            <ContactDetails withIcons className="mt-4 border-t border-white/15 pt-3 text-sm text-white/85" />
           </div>
         </div>
       </div>

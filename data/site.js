@@ -17,6 +17,7 @@ export const site = {
     email: "alnasar609@gmail.com",
     address: "",
     map: "",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d23894.209194771494!2d72.00630517125039!3d34.66459821577779!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dc06b2f81bf501%3A0x4c8e27508a99b797!2sChakdara%2C%20Pakistan!5e1!3m2!1sen!2s!4v1796559361269!5m2!1sen!2s",
     socials: { facebook: "", youtube: "", tiktok: "", instagram: "", linkedin: "" },
   },
   ui: {
