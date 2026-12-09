@@ -88,22 +88,14 @@ export default function Navbar() {
       onKeyDown={escape}
       className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-md"
     >
-      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
         <Link
           href="/"
           onClick={closeNavigation}
           className="group flex min-w-0 items-center gap-3 rounded-lg text-navy"
           aria-label={site.name}
         >
-          <BrandMark className="h-11 w-11 flex-shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" />
-          <span className="min-w-0">
-            <span className="block font-heading text-lg font-bold leading-tight tracking-tight text-navy">
-              {site.shortName}
-            </span>
-            <span className="block truncate text-xs font-medium text-mutedText">
-              {site.descriptor} · {site.location}
-            </span>
-          </span>
+          <BrandMark priority className="h-16 w-24 flex-shrink-0 transition-transform duration-200 group-hover:scale-[1.03] sm:h-20 sm:w-[120px]" />
         </Link>
 
         <div className="flex items-center gap-2.5 xl:hidden">
@@ -250,7 +242,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-border bg-surface px-4 py-5 shadow-floating xl:hidden"
+              className="absolute inset-x-0 top-full max-h-[calc(100dvh-6rem)] overflow-y-auto border-b border-border bg-surface px-4 py-5 shadow-floating xl:hidden"
             >
               <ul className="flex flex-col divide-y divide-card-border">
                 {site.navigation.map((item) =>

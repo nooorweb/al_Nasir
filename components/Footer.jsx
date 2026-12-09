@@ -49,15 +49,7 @@ export default function Footer() {
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr_1.2fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-3.5 text-white">
-              <BrandMark variant="light" className="h-11 w-11 flex-shrink-0" />
-              <span>
-                <span className="block font-heading text-xl font-bold leading-tight text-white">
-                  {site.shortName}
-                </span>
-                <span className="block text-xs font-medium text-white/75">
-                  {site.descriptor}, {site.location}
-                </span>
-              </span>
+              <BrandMark className="h-32 w-48 flex-shrink-0 rounded-lg bg-white" />
             </Link>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-white/80">
               {site.vision}

@@ -94,6 +94,7 @@ export const site = {
       heading: "English learning at Al-Nasr",
       paragraphs: [vision, welcome],
       programs: true,
+      highlights: ["Campus, hostel and online study", "Published one-time and monthly fees", "Admission help on WhatsApp and email"],
     },
     about: {
       path: "/about", title: "About Us", label: "Al-Nasr", description: "An English language academy in Chakdara.",
