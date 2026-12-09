@@ -4,6 +4,7 @@ node_modules
 
 # Local configuration and generated output
 .env*
+!.env.example
 .vercel/
 out/
 dist/

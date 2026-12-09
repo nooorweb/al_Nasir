@@ -44,7 +44,7 @@ export const site = {
     soonTag: "(Soon)",
     programLabel: "Study options",
     programTitle: "Explore English learning options",
-    programDescription: "Find information about local classes, hostel study, online classes, the kids program and IELTS announcements.",
+    programDescription: "Find current courses, schedules, fees and admission information.",
     feeLabel: "Published fees",
     feeTitle: "Plan your study option",
     feeDescription: "Review the published charges and the details that are still to be announced.",
@@ -85,7 +85,7 @@ export const site = {
     { id: "online", title: "Online classes", href: "/online-classes", description: "English courses for learners in different cities and countries who cannot physically attend the academy.", homeDescription: "Learn from different cities and countries." },
     { id: "kids", title: "Kids English program", href: "/courses#kids", description: "View the phase-based program and the published first-phase fee.", homeDescription: "Four phases of three months each." },
     { id: "female", title: "Female students' classes", href: "/female-classes", description: "Separate classes and proper learning arrangements for female students, with physical and online learning opportunities.", homeDescription: "Separate classes with physical and online learning opportunities." },
-    { id: "ielts", title: "IELTS preparation", href: "/ielts", description: "Launching very soon, InshaAllah. The confirmed starting date will be announced in December, InshaAllah.", homeDescription: "Starting date announcement in December, InshaAllah.", notice: true },
+    { id: "ielts", title: "IELTS preparation", href: "/ielts", description: "View current IELTS preparation course details and admission information.", homeDescription: "Prepare for Listening, Reading, Writing and Speaking." },
   ],
   pages: {
     home: {
@@ -107,7 +107,7 @@ export const site = {
       path: "/our-academy", title: "Our Academy", label: "Chakdara", description: "Find the study information published by Al-Nasr English Language Academy.",
       meta: "Find local class options and academy information for Al-Nasr English Language Academy, Chakdara.",
       heading: "Local students (non-hostel)",
-      paragraphs: ["Students living locally can choose one daily session in the morning or afternoon, or full-day classes from morning to night. The one-time admission fee is Rs. 15,000."],
+      paragraphs: ["Students living locally can choose one daily session in the morning or afternoon, or full-day classes from morning to night. Review the current charges below."],
       feeGroups: ["local"],
     },
     hostel: {
@@ -124,7 +124,7 @@ export const site = {
       heading: "Find a study option",
       paragraphs: ["Explore our English learning programs and compare their fees below. One-time admission charges, monthly fees and course packages are listed separately."],
       programs: true, feeGroups: ["local", "hostel", "online", "kids"],
-      sections: [{ heading: "One-year English course for kids", paragraphs: ["Our special one-year English language course for children is divided into four phases, each lasting three months. The first three-month fee is Rs. 10,000. Fees for phases 2, 3 and 4 and further payment details will be announced."] }],
+      sections: [{ heading: "English course for kids", paragraphs: ["View the current kids course duration, phase information and published fees in the course catalog."] }],
     },
     online: {
       path: "/online-classes", title: "Online Classes", label: "Online study", description: "Published online English study packages.",
@@ -140,13 +140,13 @@ export const site = {
       paragraphs: ["Al-Nasr English Language Academy provides separate classes and proper learning arrangements for female students.", "We aim to provide a comfortable, respectful and supportive learning environment for female learners. Both physical and online learning opportunities are available."],
     },
     ielts: {
-      path: "/ielts", title: "IELTS Preparation", label: "Launching soon", description: "We are launching IELTS preparation classes very soon, InshaAllah.",
-      meta: "IELTS preparation at Al-Nasr: professional guidance and all four skills. The confirmed starting date will be announced in December, InshaAllah.",
+      path: "/ielts", title: "IELTS Preparation", label: "IELTS", description: "View current IELTS preparation course details.",
+      meta: "IELTS preparation at Al-Nasr: current duration, start date, fees and admission information.",
       heading: "IELTS preparation classes",
-      paragraphs: ["We are launching IELTS preparation classes very soon, InshaAllah."],
+      paragraphs: ["Prepare for IELTS with guided Listening, Reading, Writing and Speaking practice."],
       sections: [
         { heading: "Preparation and support", items: ["IELTS preparation classes.", "Professional guidance.", "Speaking practice.", "Listening, Reading and Writing preparation.", "Complete IELTS preparation support."] },
-        { heading: "Starting date", paragraphs: ["The confirmed starting date will be announced in December, InshaAllah."] },
+        { heading: "Course information", paragraphs: ["The current start date, duration and fee are listed in the course catalog."] },
       ],
     },
     stories: {
@@ -177,9 +177,9 @@ export const site = {
     },
     admission: {
       path: "/admission", title: "Admission Form", label: "Online registration enquiry", description: "Enquire about physical or online admission with the form below.",
-      meta: "Prepare an admission enquiry for physical, hostel, online, kids or female students' English classes at Al-Nasr and send it through WhatsApp.",
+      meta: "Choose an active Al-Nasr course and submit an admission application for academy review.",
       heading: "Physical & online admissions",
-      paragraphs: ["Choose your learning option and complete the form below. It prepares your admission enquiry in WhatsApp for you to review and send. Admission is confirmed by the academy after it reviews your enquiry."],
+      paragraphs: ["Choose an active course and complete the form below. Your application is saved for the academy to review. Admission is confirmed by the academy after it reviews your application."],
       sections: [
         { heading: "Physical admissions", paragraphs: ["Choose local classes or hostel study in Chakdara. Local classes offer one morning or afternoon session daily, or full-day study from morning to night. Separate arrangements are available for female students. See the fee structure for one-time admission and class charges."] },
         { heading: "Online admissions", paragraphs: ["Students in different cities and countries can choose a 2-month, 3-month or 6-month online course. Both physical and online learning opportunities are available for female students."] },

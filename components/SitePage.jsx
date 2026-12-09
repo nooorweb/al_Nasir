@@ -20,7 +20,7 @@ import {
 } from "./ProgramDiagrams";
 import { ChakdaraStamp, LaunchNoticeBadge } from "./AcademyStickers";
 import { site } from "../data/site";
-import { fees } from "../data/fees";
+import CourseCatalog from "./CourseCatalog";
 
 export default function SitePage({ page }) {
   const title = page.path === "/" ? site.name : `${page.title} | ${site.name}`;
@@ -221,7 +221,7 @@ export default function SitePage({ page }) {
 
                 {isIelts && (
                   <div className="mt-10 space-y-6">
-                    <LaunchNoticeBadge text="Starting date announcement in December, InshaAllah" />
+                    <CourseCatalog filter={course => course.slug === "ielts-preparation"} />
                     <IeltsSkillCompass />
                   </div>
                 )}
@@ -255,50 +255,7 @@ export default function SitePage({ page }) {
                   </div>
                 )}
 
-                {page.programs && (
-                  <section className="mt-14" aria-labelledby="program-heading">
-                    <SectionTitle
-                      title={<span id="program-heading">{site.ui.programTitle}</span>}
-                      description={site.ui.programDescription}
-                      className="mb-8"
-                    />
-                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                      {site.programs.map((program) => (
-                        <article
-                          key={program.href}
-                          className={`theme-card card-hover flex flex-col justify-between p-6 ${
-                            program.notice ? "border-dashed border-totalBorder bg-surfaceTotal/45" : ""
-                          }`}
-                        >
-                          <div>
-                            <h3 className="font-heading text-xl font-bold text-navy">
-                              {program.title}
-                            </h3>
-                            <p className="mt-3 text-sm leading-relaxed text-body">
-                              {program.description}
-                            </p>
-                          </div>
-                          {program.href && (
-                            <Link
-                              href={program.href}
-                              className="mt-6 inline-flex min-h-[44px] items-center gap-2 self-start rounded-full text-sm font-semibold text-primary underline-offset-4 hover:text-navy hover:underline"
-                            >
-                              <span>{site.ui.learnMore}</span>
-                              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                              <span className="sr-only">: {program.title}</span>
-                            </Link>
-                          )}
-                        </article>
-                      ))}
-                    </div>
-                    <div className="mt-8 flex flex-wrap gap-3">
-                      <Button href={site.ui.feesHref} variant="secondary">
-                        {site.ui.viewFees}
-                      </Button>
-                      <Button href={site.ui.applyHref}>{site.ui.apply}</Button>
-                    </div>
-                  </section>
-                )}
+                {page.programs && <section className="mt-14"><CourseCatalog /></section>}
 
                 {page.feeGroups && (
                   <section id="fees" className="mt-12 scroll-mt-28" aria-label={site.ui.feeLabel}>
@@ -311,20 +268,7 @@ export default function SitePage({ page }) {
                           Compare one-time admission charges, monthly fees and course packages.
                           Unannounced fees are marked below.
                         </p>
-                        <nav
-                          aria-label="Fee categories"
-                          className="mb-6 flex flex-wrap items-center gap-2.5 border-y border-border py-4"
-                        >
-                          {page.feeGroups.map((key) => (
-                            <a
-                              key={key}
-                              href={`#${fees.groups[key].id || `fee-card-${key}`}`}
-                              className="inline-flex min-h-[44px] items-center rounded-full border border-card-border bg-white px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary hover:text-navy"
-                            >
-                              {fees.groups[key].title}
-                            </a>
-                          ))}
-                        </nav>
+
                       </>
                     )}
                     <FeeStructure groups={page.feeGroups} showAnnouncement={isCourses} />
@@ -338,7 +282,7 @@ export default function SitePage({ page }) {
                         Enquire about female students&apos; classes
                       </h2>
                       <p className="mt-1.5 text-sm text-body">
-                        Ask on WhatsApp or prepare a registration enquiry for physical or online classes.
+                        Ask on WhatsApp or submit an application for physical or online classes.
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-3">

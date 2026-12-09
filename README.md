@@ -18,7 +18,9 @@ npm run build
 
 ## Content
 
-Edit academy copy, navigation and contact details in `data/site.js`. Edit published charges and announcements in `data/fees.js`. Contact links are hidden when their values are empty. The admission form prepares a WhatsApp enquiry for the visitor to review and send; it does not store applications or confirm admission. Optimized academy photos are in `public/images/`; full-resolution client originals remain in the ignored local `Client details/` folder.
+Edit academy copy, navigation and contact details in `data/site.js`. Courses, prices, schedules, images and active status are managed in the Al-Nasr Laravel admin at http://localhost:8000/admin/. The website reads the shared database through that API; no static price fallback is used. Admission applications are saved as pending enrollments for academy review. Contact links are hidden when their values are empty. Optimized academy photos are in `public/images/`; full-resolution client originals remain in the ignored local `Client details/` folder.
+
+Set the server-only `ALNASR_API_URL` in `.env.local` (default: `http://127.0.0.1:8000/api`). Start the Laravel API before using the catalog or submitting applications. Admin changes appear on the next website load. The public site remains a Next.js application; the React admin and Laravel source are in `D:\alNasir mangment`, with setup instructions there.
 
 All published fee categories are included on `/courses#fees`. Fee buttons link to that section; the retired `/fees` URL permanently redirects there.
 
@@ -39,7 +41,7 @@ The gallery has a swipeable photo slider with previous/next buttons, thumbnails 
 | IMG_7591.webp | courtyard-landscape.webp | Homepage courtyard chapter |
 | IMG_7592.webp | campus-immersion-landscape.webp | Homepage academy and vision |
 
-The Rs. 2,000 morning or afternoon option is a confirmed monthly fee for one daily session. The existing +92 323 8005530 number is for WhatsApp only; the academy will provide a separate phone number. The exact address/Google Maps pin, social profiles, hostel media and student testimonials are still pending. IELTS retains the supplied December announcement without inventing a start date or year.
+Current course charges come from the shared database. The existing +92 323 8005530 number is for WhatsApp only; the academy will provide a separate phone number. The exact address/Google Maps pin, social profiles, hostel media and student testimonials are still pending. The IELTS record includes the supplied 45-day course, Rs. 25,000 package fee and 1 January 2027 start date. Content Creation is seeded as a one-month Rs. 10,000 package. Both new courses support online and physical attendance without an additional admission charge.
 
 The footer embeds the client-supplied Google Maps overview of Chakdara with an external map link. Edit the embed URL in `site.contact.mapEmbed`. It shows the area while the academy's exact pin is pending.
 

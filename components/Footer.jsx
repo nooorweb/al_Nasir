@@ -9,7 +9,7 @@ import { site } from "../data/site";
 export default function Footer() {
   const pages = site.navigation.flatMap((item) => item.children || [item]);
   const programs = site.navigation.find((item) => item.id === "programs");
-  const upcoming = [site.pages.stories.path, site.pages.ielts.path];
+  const upcoming = [site.pages.stories.path];
   const mapQuery = encodeURIComponent(`${site.location}, Pakistan`);
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 

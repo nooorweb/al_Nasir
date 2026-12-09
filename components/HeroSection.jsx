@@ -8,9 +8,9 @@ import { site } from "../data/site";
 
 export default function HeroSection() {
   const quickFacts = [
-    "Local sessions from Rs. 2,000/mo",
+    "Daily campus sessions",
     "24-hour hostel immersion",
-    "Online 2, 3 & 6-month packages",
+    "Online learning options",
   ];
 
   return (

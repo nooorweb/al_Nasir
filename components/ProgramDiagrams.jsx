@@ -1,4 +1,4 @@
-import { fees, formatFee } from "../data/fees";
+import { useCourses, courseMoney as formatFee } from "./CourseCatalog";
 
 export function HostelRhythmDiagram() {
   const stages = [
@@ -49,7 +49,9 @@ export function HostelRhythmDiagram() {
 }
 
 export function KidsPhaseRoadmap() {
-  const rows = fees.groups.kids.rows;
+  const { courses } = useCourses();
+  const kids = courses?.find(course => course.billing_basis === "phase");
+  const rows = [1,2,3,4].map(phase => ({ label: "Phase " + phase, amount: phase === 1 ? kids?.fee ?? null : null, frequency: "3 months", announcement: "To be announced" }));
 
   return (
     <div className="theme-card p-6 sm:p-8">
@@ -110,6 +112,7 @@ export function KidsPhaseRoadmap() {
 }
 
 export function OnlineReachDiagram() {
+  const { courses } = useCourses();
   return (
     <div className="editorial-panel p-6 sm:p-8">
       <div className="grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr]">
@@ -122,7 +125,7 @@ export function OnlineReachDiagram() {
             cannot attend physical classes in Chakdara.
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">
-            {fees.groups.online.rows.map((row) => (
+            {(courses || []).filter(course => course.mode === "online").map((course) => ({ label: course.duration || course.name, amount: course.fee })).map((row) => (
               <span
                 key={row.label}
                 className="inline-flex items-center gap-2 rounded-full border border-card-border bg-white px-3.5 py-1.5 text-xs font-semibold text-navy"
