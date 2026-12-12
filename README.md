@@ -22,6 +22,10 @@ Edit academy copy, navigation and contact details in `data/site.js`. Courses, pr
 
 For local development, set the server-only `ALNASR_API_URL=http://127.0.0.1:8000/api` in `.env.local` and start Laravel before using the catalog or submitting applications. Production defaults to `https://api.alnasrenglishacademy.com/api`; a custom `ALNASR_API_URL` overrides that address. Never set a localhost API URL in Vercel. Admin changes appear on the next website load. The public site remains a Next.js application; the React admin and Laravel source are in `D:\alNasir mangment`, with setup instructions there.
 
+The Home page shows course cards in a continuous right-to-left carousel. Hover or keyboard focus pauses it, and the Pause scrolling button also works on touch screens. Reduced-motion users receive a manually scrollable row. View All Courses opens `/courses`, which uses a static three-column desktop grid (two on tablets and one on phones). Cards share the same branded banner, current price, schedule or hostel total, admission charge and course details link; uploaded course images appear beneath the dark banner overlay.
+
+With the website running and Playwright available, run `node tests/course-carousel.cjs` for the browser regression check. `WEBSITE_URL`, `PLAYWRIGHT_MODULE` and `BROWSER_PATH` can override the local address, module location and browser executable. It checks animation, looping, pause controls, keyboard navigation, responsive grids, reduced motion and small catalogs without changing academy records.
+
 All published fee categories are included on `/courses#fees`. Fee buttons link to that section; the retired `/fees` URL permanently redirects there.
 
 All ten distinct supplied photos appear in the gallery. The HEIC and WebP versions of IMG_6492 show the same photo. The homepage uses a 3:2 landscape crop for its main image; subjects remain visible in the smaller 4:3 frames.

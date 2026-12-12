@@ -6,5 +6,5 @@ export default function FeeStructure({ groups }) {
       groups.includes("online") && course.mode === "online" ||
       groups.includes("kids") && course.billing_basis === "phase";
   }
-  return <CourseCatalog filter={included} feesOnly/>;
+  return <CourseCatalog filter={included}/>;
 }
