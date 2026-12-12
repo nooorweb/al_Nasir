@@ -20,7 +20,7 @@ npm run build
 
 Edit academy copy, navigation and contact details in `data/site.js`. Courses, prices, schedules, images and active status are managed in the Al-Nasr Laravel admin at http://localhost:8000/admin/. The website reads the shared database through that API; no static price fallback is used. Admission applications are saved as pending enrollments for academy review. Contact links are hidden when their values are empty. Optimized academy photos are in `public/images/`; full-resolution client originals remain in the ignored local `Client details/` folder.
 
-Set the server-only `ALNASR_API_URL` in `.env.local` (default: `http://127.0.0.1:8000/api`). Start the Laravel API before using the catalog or submitting applications. Admin changes appear on the next website load. The public site remains a Next.js application; the React admin and Laravel source are in `D:\alNasir mangment`, with setup instructions there.
+For local development, set the server-only `ALNASR_API_URL=http://127.0.0.1:8000/api` in `.env.local` and start Laravel before using the catalog or submitting applications. Production defaults to `https://api.alnasrenglishacademy.com/api`; a custom `ALNASR_API_URL` overrides that address. Never set a localhost API URL in Vercel. Admin changes appear on the next website load. The public site remains a Next.js application; the React admin and Laravel source are in `D:\alNasir mangment`, with setup instructions there.
 
 All published fee categories are included on `/courses#fees`. Fee buttons link to that section; the retired `/fees` URL permanently redirects there.
 
