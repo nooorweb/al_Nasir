@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Image from "next/image";
 import Link from "next/link";
 import { AlertCircle, ArrowLeft, ShieldCheck, ShieldX } from "lucide-react";
 import { catalogRequest } from "../../utils/catalog-server";
@@ -66,6 +67,24 @@ export default function CertificateVerificationPage({ certificateNumber, state, 
         <p className={`mt-7 rounded-xl border p-4 text-sm leading-relaxed ${verified ? "border-green-200 bg-green-50 text-green-900" : unavailable ? "border-amber-200 bg-amber-50 text-amber-900" : "border-red-200 bg-red-50 text-red-900"}`} role="status">
           {verified ? "Verified against an issued Al-Nasr certificate record." : unavailable ? "No validity decision was made because the service is unavailable." : "This number could not be matched to an issued certificate."}
         </p>
+
+        <div className="mt-8 flex flex-col items-start justify-between gap-6 border-t border-card-border pt-7 sm:flex-row sm:items-center">
+          <div>
+            <h2 className="font-heading text-xl font-bold text-navy">Affiliated with Cisco</h2>
+            <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-body">
+              Al-Nasr English Language Academy is proud to be affiliated with Cisco.
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center justify-center rounded-xl border border-card-border bg-white px-5 py-3.5 shadow-sm">
+            <Image
+              src="/images/cisco-logo.png"
+              alt="Cisco logo"
+              width={738}
+              height={390}
+              className="h-12 w-auto object-contain sm:h-14"
+            />
+          </div>
+        </div>
       </div>
     </section>
   </>;
