@@ -32,7 +32,7 @@ All published fee categories are included on `/courses#fees`. Fee buttons link t
 
 The gallery includes the original ten photos plus ten later classroom, courtyard, and online-studio photographs. Repeated shots of the same lesson, phone screenshots of video calls, a camera-app capture, a personal sunset portrait, and a second cake photo were left out so the pages do not show phone controls, participant names, or near-duplicate frames. The homepage uses a 3:2 landscape crop for its main image; subjects remain visible in the smaller 4:3 frames.
 
-The gallery has a swipeable photo slider with previous/next buttons, thumbnails and arrow-key navigation. Clicking the main photo opens a full-size preview; Escape closes it. Slides advance on user input and respect reduced-motion preferences.
+The gallery shows one large 4:3 photograph beside its caption, with a thumbnail grid underneath. Previous and next buttons, swipe, and arrow keys move between photos. Clicking the main photo opens a large preview; Escape closes it. Slides advance on user input and respect reduced-motion preferences.
 
 | Client original | Published crop | Additional placement |
 | --- | --- | --- |

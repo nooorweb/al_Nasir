@@ -200,71 +200,85 @@ export default function AcademyGallery() {
         aria-label="Academy photo slideshow"
         tabIndex={0}
         onKeyDown={onArrowKey}
-        className="mt-8 scroll-mt-24 rounded-2xl"
+        className="mt-10 scroll-mt-24 overflow-hidden rounded-3xl border border-card-border bg-white shadow-card"
       >
-        <div ref={sliderRef} className="overflow-hidden rounded-2xl bg-navy-deep" style={{ touchAction: "pan-y pinch-zoom" }}>
-          <div className="flex">
-            {photos.map((photo, index) => (
-              <div
-                key={photo.src}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${index + 1} of ${photos.length}`}
-                aria-hidden={index !== activeIndex}
-                className="min-w-0 flex-[0_0_100%]"
-              >
-                <button
-                  type="button"
-                  tabIndex={index === activeIndex ? 0 : -1}
-                  onClick={() => setPreviewOpen(true)}
-                  aria-label={`Open full view: ${photo.caption}`}
-                  className="group relative block aspect-[4/3] max-h-[calc(100svh-17rem)] w-full overflow-hidden sm:aspect-[3/2]"
+        <div className="grid lg:grid-cols-[minmax(0,1.45fr)_20rem] xl:grid-cols-[minmax(0,1.45fr)_22rem]">
+          <div ref={sliderRef} className="overflow-hidden bg-navy" style={{ touchAction: "pan-y pinch-zoom" }}>
+            <div className="flex">
+              {photos.map((photo, index) => (
+                <div
+                  key={photo.src}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${photos.length}`}
+                  aria-hidden={index !== activeIndex}
+                  className="min-w-0 flex-[0_0_100%]"
                 >
-                  <Image
-                    src={photo.src}
-                    alt={photo.detail}
-                    fill
-                    sizes="(min-width: 1280px) 1216px, 100vw"
-                    loading={index === 0 ? "eager" : "lazy"}
-                    draggable={false}
-                    className="object-contain"
-                  />
-                  <span className="absolute bottom-4 right-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy/85 text-white transition-colors group-hover:bg-primary">
-                    <Expand aria-hidden="true" className="h-5 w-5" />
-                  </span>
-                </button>
-              </div>
-            ))}
+                  <button
+                    type="button"
+                    tabIndex={index === activeIndex ? 0 : -1}
+                    onClick={() => setPreviewOpen(true)}
+                    aria-label={`Open full view: ${photo.caption}`}
+                    className="group relative block aspect-[4/3] w-full overflow-hidden"
+                  >
+                    <Image
+                      src={photo.src}
+                      alt={photo.detail}
+                      fill
+                      sizes="(min-width: 1280px) 860px, 100vw"
+                      loading={index === 0 ? "eager" : "lazy"}
+                      draggable={false}
+                      className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.02]"
+                    />
+                    <span className="absolute bottom-4 right-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy/85 text-white shadow-md transition-colors group-hover:bg-primary">
+                      <Expand aria-hidden="true" className="h-5 w-5" />
+                    </span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between gap-6 border-t border-card-border p-5 sm:p-6 lg:border-l lg:border-t-0">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Academy gallery</p>
+              <p role="status" aria-live="polite" aria-atomic="true" className="mt-3 text-sm font-semibold tabular-nums text-navy/70">
+                <span className="sr-only">Photo </span>
+                {activeIndex + 1} / {photos.length}
+              </p>
+              <h2 className="mt-2 font-heading text-2xl font-bold leading-tight text-navy">{current.caption}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-body">{current.detail}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={!slider}
+                onClick={() => slider?.scrollPrev(Boolean(reducedMotion))}
+                aria-label="Previous photo"
+                className="btn-secondary min-h-[44px] px-4 disabled:opacity-40"
+              >
+                <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+                <span>Previous</span>
+              </button>
+              <button
+                type="button"
+                disabled={!slider}
+                onClick={() => slider?.scrollNext(Boolean(reducedMotion))}
+                aria-label="Next photo"
+                className="btn-secondary min-h-[44px] px-4 disabled:opacity-40"
+              >
+                <span>Next</span>
+                <ChevronRight aria-hidden="true" className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            disabled={!slider}
-            onClick={() => slider?.scrollPrev(Boolean(reducedMotion))}
-            aria-label="Previous photo"
-            className="btn-secondary min-h-[44px] gap-1.5 px-4 disabled:opacity-40"
-          >
-            <ChevronLeft aria-hidden="true" className="h-4 w-4" />
-            <span>Previous</span>
-          </button>
-          <span role="status" aria-live="polite" aria-atomic="true" className="text-sm font-semibold tabular-nums text-navy">
-            <span className="sr-only">Photo </span>{activeIndex + 1} / {photos.length}
-          </span>
-          <button
-            type="button"
-            disabled={!slider}
-            onClick={() => slider?.scrollNext(Boolean(reducedMotion))}
-            aria-label="Next photo"
-            className="btn-secondary min-h-[44px] gap-1.5 px-4 disabled:opacity-40"
-          >
-            <span>Next</span>
-            <ChevronRight aria-hidden="true" className="h-4 w-4" />
-          </button>
-        </div>
-
-        <div role="group" aria-label="Choose a gallery photo" className="mt-5 flex gap-3 overflow-x-auto px-1 pb-3 pt-1">
+        <div
+          role="group"
+          aria-label="Choose a gallery photo"
+          className="grid grid-cols-4 gap-2 border-t border-card-border bg-linen/50 p-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-10"
+        >
           {photos.map((photo, index) => (
             <button
               key={photo.src}
@@ -273,15 +287,9 @@ export default function AcademyGallery() {
               onClick={() => slider?.scrollTo(index, Boolean(reducedMotion))}
               aria-label={`Show photo ${index + 1}: ${photo.caption}`}
               aria-pressed={index === activeIndex}
-              className={`relative h-[72px] w-24 flex-shrink-0 overflow-hidden rounded-lg transition-opacity ${index === activeIndex ? "ring-2 ring-primary ring-offset-2 ring-offset-surface" : "opacity-60 hover:opacity-100"}`}
+              className={`relative aspect-[4/3] overflow-hidden rounded-lg transition ${index === activeIndex ? "ring-2 ring-primary ring-offset-2 ring-offset-white" : "opacity-70 hover:opacity-100"}`}
             >
-              <Image
-                src={photo.src}
-                alt=""
-                fill
-                sizes="96px"
-                className="object-cover"
-              />
+              <Image src={photo.src} alt="" fill sizes="120px" className="object-cover" />
             </button>
           ))}
         </div>
@@ -295,7 +303,7 @@ export default function AcademyGallery() {
         onClick={(event) => {
           if (event.target === event.currentTarget) setPreviewOpen(false);
         }}
-        className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl border border-white/15 bg-navy p-0 text-white shadow-editorial backdrop:bg-navy-deep/90 backdrop:backdrop-blur-sm"
+        className="m-auto max-h-[calc(100dvh-1.5rem)] w-[min(72rem,calc(100%-1.5rem))] overflow-y-auto rounded-2xl border border-white/15 bg-navy p-0 text-white shadow-editorial backdrop:bg-navy-deep/90 backdrop:backdrop-blur-sm"
       >
         {previewOpen && (
           <div>
@@ -320,7 +328,7 @@ export default function AcademyGallery() {
                 alt={current.detail}
                 width={current.width}
                 height={current.height}
-                className="mx-auto max-h-[60dvh] w-auto object-contain"
+                className="mx-auto h-auto max-h-[78dvh] w-full object-contain"
               />
             </div>
 

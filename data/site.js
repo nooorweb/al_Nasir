@@ -157,7 +157,7 @@ export const site = {
       sections: [{ heading: "Student testimonials", paragraphs: ["Testimonials from our students will be published when their approved feedback is available."] }],
     },
     gallery: {
-      path: "/gallery", title: "Gallery — Photos & Videos", label: "Academy life", description: "Original photos of our classes, students and academy activities.",
+      path: "/gallery", title: "Gallery", label: "Academy life", description: "Original photos of our classes, students and academy activities.",
       meta: "See original classroom and student activity photos from Al-Nasr English Language Academy, Chakdara.",
       heading: "Academy and classroom photos",
       paragraphs: ["Explore the academy's original photographs of English classes and students learning together."],
