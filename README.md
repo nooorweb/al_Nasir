@@ -30,22 +30,32 @@ With the website running and Playwright available, run `node tests/course-carous
 
 All published fee categories are included on `/courses#fees`. Fee buttons link to that section; the retired `/fees` URL permanently redirects there.
 
-All ten distinct supplied photos appear in the gallery. The HEIC and WebP versions of IMG_6492 show the same photo. The homepage uses a 3:2 landscape crop for its main image; subjects remain visible in the smaller 4:3 frames.
+The gallery includes the original ten photos plus ten later classroom, courtyard, and online-studio photographs. Repeated shots of the same lesson, phone screenshots of video calls, a camera-app capture, a personal sunset portrait, and a second cake photo were left out so the pages do not show phone controls, participant names, or near-duplicate frames. The homepage uses a 3:2 landscape crop for its main image; subjects remain visible in the smaller 4:3 frames.
 
 The gallery has a swipeable photo slider with previous/next buttons, thumbnails and arrow-key navigation. Clicking the main photo opens a full-size preview; Escape closes it. Slides advance on user input and respect reduced-motion preferences.
 
 | Client original | Published crop | Additional placement |
 | --- | --- | --- |
 | IMG_6119.webp | academy-leadership.webp | About (identities and roles are unconfirmed) |
-| IMG_6310.webp | instructor-mentoring.webp | Our Academy |
-| IMG_6323.webp | classroom-lesson-landscape.webp | Homepage classroom chapter |
+| IMG_6310.webp | instructor-mentoring.webp | Gallery |
+| IMG_6323.webp | classroom-lesson-landscape.webp | Gallery |
 | IMG_6328.webp | whiteboard-session.webp | Homepage speaking chapter |
-| IMG_6330.webp | hero-speaking-landscape.webp | Homepage hero |
-| IMG_6492.webp | online-lesson-recording.webp | Online Classes |
+| IMG_6330.webp | hero-speaking-landscape.webp | Gallery |
+| IMG_6492.webp | online-lesson-recording.webp | Gallery |
+| IMG_8394 | fluency-lesson-landscape.webp | Homepage hero and gallery |
+| IMG-20261124-WA0201 | class-podium-speaking.webp | Homepage classroom chapter and gallery |
+| IMG_7584.HEIC | outdoor-class-landscape.webp | Homepage academy and vision, gallery |
+| IMG_7590.HEIC | youth-speaking-circle.webp | Homepage youth chapter and gallery |
+| IMG_8335.HEIC | full-class-lesson.webp | Gallery |
+| IMG_8352.HEIC | side-lesson.webp | Gallery |
+| IMG_8383.HEIC | grammar-practice.webp | Our Academy and gallery |
+| IMG-20261122-WA0293 | online-studio-lesson.webp | Online Classes and gallery |
+| IMG_8267.HEIC | online-live-class.webp | Gallery |
+| IMG_7979.HEIC | admissions-milestone.webp | Gallery |
 | IMG_6713.webp | reading-coaching.webp | Gallery |
-| IMG_7589.webp | kids-speaking-landscape.webp | Homepage kids course link and chapter |
+| IMG_7589.webp | kids-speaking-landscape.webp | Homepage kids course link |
 | IMG_7591.webp | courtyard-landscape.webp | Homepage courtyard chapter |
-| IMG_7592.webp | campus-immersion-landscape.webp | Homepage academy and vision |
+| IMG_7592.webp | campus-immersion-landscape.webp | Gallery |
 
 Current course charges come from the shared database. The existing +92 323 8005530 number is for WhatsApp only; the academy will provide a separate phone number. The exact address/Google Maps pin, social profiles, hostel media and student testimonials are still pending. The IELTS record includes the supplied 45-day course, Rs. 25,000 package fee and 1 January 2027 start date. Content Creation is seeded as a one-month Rs. 10,000 package. Both new courses support online and physical attendance without an additional admission charge.
 

@@ -12,22 +12,28 @@ const chapters = [
       "Students take the microphone in front of peers to build stage confidence and eliminate hesitation.",
     src: "/images/whiteboard-session.webp",
     alt: "Instructor speaking into a microphone beside the classroom whiteboard",
+    width: 1200,
+    height: 900,
   },
   {
     id: "classroom",
     title: "Structured Classroom Coaching",
     summary:
       "Guided daily instruction in Chakdara focused on clear spoken structure, vocabulary, and everyday expression.",
-    src: "/images/classroom-lesson-landscape.webp",
-    alt: "English instructor leading a speaking lesson in front of the academy whiteboard",
+    src: "/images/class-podium-speaking.webp",
+    alt: "Two instructors leading a speaking session from the front of a full Al-Nasr classroom",
+    width: 1440,
+    height: 1080,
   },
   {
     id: "kids",
     title: "Youth & Kids Speaking Circles",
     summary:
       "Dedicated small-group speaking sessions for children in our four-phase one-year English program.",
-    src: "/images/kids-speaking-landscape.webp",
-    alt: "Young learners practicing English together in small groups at Al-Nasr",
+    src: "/images/youth-speaking-circle.webp",
+    alt: "Young learners practicing spoken English together in an outdoor speaking circle",
+    width: 1440,
+    height: 1080,
   },
   {
     id: "courtyard",
@@ -36,6 +42,8 @@ const chapters = [
       "Peer-to-peer dialogue circles across the Chakdara campus where English is practiced outside textbooks.",
     src: "/images/courtyard-landscape.webp",
     alt: "Students gathered in speaking circles across the Al-Nasr courtyard",
+    width: 1440,
+    height: 960,
   },
 ];
 
@@ -124,8 +132,8 @@ export default function CampusShowcase() {
                 <Image
                   src={current.src}
                   alt={current.alt}
-                  width={current.id === "speaking" || current.id === "kids" ? 1200 : 1440}
-                  height={current.id === "speaking" || current.id === "kids" ? 900 : 960}
+                  width={current.width}
+                  height={current.height}
                   sizes="(min-width: 1024px) 48vw, 100vw"
                   className="aspect-[4/3] w-full object-cover"
                 />

@@ -6,6 +6,55 @@ import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 
 const photos = [
   {
+    src: "/images/fluency-lesson-landscape.webp",
+    caption: "Fluency lesson",
+    detail: "An instructor teaching native-speaker listening and fluency at the whiteboard.",
+    width: 1440,
+    height: 960,
+  },
+  {
+    src: "/images/outdoor-class-landscape.webp",
+    caption: "Outdoor study session",
+    detail: "Students reading and studying together in the shaded academy courtyard.",
+    width: 1440,
+    height: 960,
+  },
+  {
+    src: "/images/youth-speaking-circle.webp",
+    caption: "Youth speaking circle",
+    detail: "Young learners practicing spoken English together outside the classroom.",
+    width: 1440,
+    height: 1080,
+  },
+  {
+    src: "/images/class-podium-speaking.webp",
+    caption: "Speaking from the front of class",
+    detail: "Instructors leading a full classroom session from the podium and whiteboard.",
+    width: 1440,
+    height: 1080,
+  },
+  {
+    src: "/images/full-class-lesson.webp",
+    caption: "A full English class",
+    detail: "A packed classroom listening as an instructor teaches from the whiteboard.",
+    width: 1440,
+    height: 1080,
+  },
+  {
+    src: "/images/side-lesson.webp",
+    caption: "Lesson beside the class",
+    detail: "An instructor explaining a point while students follow with their books.",
+    width: 1440,
+    height: 1080,
+  },
+  {
+    src: "/images/grammar-practice.webp",
+    caption: "Grammar practice",
+    detail: "An instructor and a student working through verb forms at the whiteboard.",
+    width: 1440,
+    height: 1080,
+  },
+  {
     src: "/images/hero-speaking-landscape.webp",
     caption: "Classroom speaking practice",
     detail: "Students practice speaking directly with a microphone in front of peers.",
@@ -60,6 +109,27 @@ const photos = [
     detail: "An instructor with an open book leading a seated class.",
     width: 1200,
     height: 900,
+  },
+  {
+    src: "/images/online-studio-lesson.webp",
+    caption: "Online lesson studio",
+    detail: "An instructor recording a spoken English lesson at a microphone.",
+    width: 1440,
+    height: 1080,
+  },
+  {
+    src: "/images/online-live-class.webp",
+    caption: "Live online class setup",
+    detail: "An instructor recording a live online lesson with a microphone and two phones.",
+    width: 1440,
+    height: 1080,
+  },
+  {
+    src: "/images/admissions-milestone.webp",
+    caption: "150+ admissions",
+    detail: "A celebration cake marking more than 150 admissions at Al-Nasr.",
+    width: 1440,
+    height: 1080,
   },
   {
     src: "/images/online-lesson-recording.webp",

@@ -114,12 +114,12 @@ export default function HeroSection() {
             {/* Primary Classroom Speaking Photo */}
             <Link
               href="/gallery"
-              aria-label="View live classroom speaking practice photos in the academy gallery"
+              aria-label="View the fluency classroom photo in the academy gallery"
               className="group relative block overflow-hidden rounded-2xl border border-card-border bg-linen shadow-editorial"
             >
               <Image
-                src="/images/hero-speaking-landscape.webp"
-                alt="Instructor handing microphone to a student for live English speaking practice at Al-Nasr"
+                src="/images/fluency-lesson-landscape.webp"
+                alt="Instructor teaching a fluency lesson at the whiteboard while students listen at Al-Nasr"
                 width={1440}
                 height={960}
                 priority

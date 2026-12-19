@@ -176,10 +176,10 @@ export default function SitePage({ page }) {
                   {isAcademy && (
                     <div className="overflow-hidden rounded-2xl border border-card-border bg-linen shadow-card">
                       <Image
-                        src="/images/instructor-mentoring.webp"
-                        alt="Instructor explaining a lesson to students beside the classroom whiteboard"
-                        width={1200}
-                        height={900}
+                        src="/images/grammar-practice.webp"
+                        alt="Instructor and a student practicing English verb forms at the classroom whiteboard"
+                        width={1440}
+                        height={1080}
                         sizes="(min-width: 1024px) 38vw, 100vw"
                         className="aspect-[4/3] w-full object-cover"
                       />
@@ -188,10 +188,10 @@ export default function SitePage({ page }) {
                   {isOnline && (
                     <div className="overflow-hidden rounded-2xl border border-card-border bg-linen shadow-card">
                       <Image
-                        src="/images/online-lesson-recording.webp"
-                        alt="Instructor recording an English lesson with a phone, microphone and studio light"
-                        width={1200}
-                        height={900}
+                        src="/images/online-studio-lesson.webp"
+                        alt="Instructor recording an online English lesson at a microphone with lesson notes"
+                        width={1440}
+                        height={1080}
                         sizes="(min-width: 1024px) 38vw, 100vw"
                         className="aspect-[4/3] w-full object-cover"
                       />
