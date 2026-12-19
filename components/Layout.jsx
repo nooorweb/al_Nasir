@@ -31,6 +31,28 @@ export default function Layout({ children }) {
         {children}
       </main>
       <Footer />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="under-development-heading"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-navy-deep/95 p-4 backdrop-blur-md"
+      >
+        <div className="w-full max-w-xl rounded-2xl border border-white/15 bg-navy p-8 text-center text-white shadow-editorial sm:p-12">
+          <span className="inline-flex items-center rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-navy">
+            Notice
+          </span>
+          <h1
+            id="under-development-heading"
+            className="mt-5 font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+          >
+            Website Under Development
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-white/80 sm:text-lg">
+            This website is currently under development and is temporarily unavailable.
+            Please check back soon.
+          </p>
+        </div>
+      </div>
       {showFloatingWhatsapp && (
         <a
           href={whatsappUrl}
