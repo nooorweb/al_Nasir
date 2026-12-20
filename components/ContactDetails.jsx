@@ -1,8 +1,9 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
+import { socialIcon } from "./SocialIcons";
 import { site } from "../data/site";
 
-export default function ContactDetails({ className = "", withIcons = false }) {
+export default function ContactDetails({ className = "", withIcons = false, includeSocials = true }) {
   const { contact, ui } = site;
   const links = [
     {
@@ -25,11 +26,15 @@ export default function ContactDetails({ className = "", withIcons = false }) {
       hint: "Official academy email address",
     },
     { label: ui.map, value: ui.map, href: contact.map },
-    ...Object.entries(contact.socials).map(([label, href]) => ({
-      label,
-      href,
-      value: label,
-    })),
+    ...(includeSocials
+      ? contact.socials.map((item) => ({
+          label: item.label,
+          href: item.href,
+          value: item.handle || item.label,
+          icon: socialIcon(item.id),
+          brand: true,
+        }))
+      : []),
   ].filter((link) => link.href);
 
   if (!links.length && !contact.address) return null;
@@ -43,15 +48,21 @@ export default function ContactDetails({ className = "", withIcons = false }) {
             const Icon = link.icon;
             return (
               <a
-                key={link.label}
+                key={link.href}
                 href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 className="theme-card card-hover group flex items-start justify-between gap-4 p-5 text-left"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2.5">
                     {Icon && (
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                        <Icon aria-hidden="true" className="h-4 w-4" />
+                      <span
+                        className={`flex h-9 w-9 items-center justify-center rounded-lg ${
+                          link.brand ? "bg-white shadow-[0_6px_14px_-10px_rgba(15,23,42,0.55)]" : "bg-primary/10 text-primary"
+                        }`}
+                      >
+                        <Icon aria-hidden="true" className={link.brand ? "h-6 w-6" : "h-4 w-4"} />
                       </span>
                     )}
                     <span className="text-xs font-semibold uppercase tracking-wider text-mutedText">
@@ -83,9 +94,11 @@ export default function ContactDetails({ className = "", withIcons = false }) {
           {links.map((link) => {
             const Icon = link.icon;
             return (
-              <li key={link.label}>
+              <li key={link.href}>
                 <a
                   href={link.href}
+                  target={link.href.startsWith("http") ? "_blank" : undefined}
+                  rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   aria-label={Icon ? `${link.label}: ${link.value}` : undefined}
                   className="inline-flex min-h-[44px] max-w-full items-center gap-2.5 rounded-lg py-1.5 underline-offset-4 hover:underline"
                 >

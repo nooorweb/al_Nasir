@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
+import SocialLinks from "./SocialIcons";
 import BrandMark from "./BrandMark";
 import Button from "./Button";
 import ContactDetails from "./ContactDetails";
@@ -48,8 +49,8 @@ export default function Footer() {
         {/* Main directory */}
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr_1.2fr]">
           <div>
-            <Link href="/" className="inline-flex items-center gap-3.5 text-white">
-              <BrandMark className="h-32 w-48 flex-shrink-0 rounded-lg bg-white" />
+            <Link href="/" className="inline-flex items-center text-white">
+              <BrandMark className="h-36 w-56 flex-shrink-0 rounded-2xl bg-white p-2.5 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.65)]" />
             </Link>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-white/80">
               {site.vision}
@@ -124,15 +125,19 @@ export default function Footer() {
             <p className="mt-1 text-xs leading-relaxed text-white/75">
               Chakdara area map. Contact us for the academy&apos;s exact pin before visiting.
             </p>
-            <ContactDetails withIcons className="mt-4 border-t border-white/15 pt-3 text-sm text-white/85" />
+            <ContactDetails withIcons includeSocials={false} className="mt-4 border-t border-white/15 pt-3 text-sm text-white/85" />
           </div>
         </div>
       </div>
 
-      <div className="border-t border-white/10 px-4 py-5 text-center text-xs leading-relaxed text-white/75">
-        <p>
-          &copy; {new Date().getFullYear()} {site.name}. {site.ui.copyright}
-        </p>
+      <div className="border-t border-white/10 px-4 pb-20 pt-6 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4">
+          <h2 className="font-heading text-base font-bold text-white">Follow Al-Nasr</h2>
+          <SocialLinks className="justify-center" />
+          <p className="text-center text-xs leading-relaxed text-white/75">
+            &copy; {new Date().getFullYear()} {site.name}. {site.ui.copyright}
+          </p>
+        </div>
       </div>
     </footer>
   );

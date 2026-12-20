@@ -14,7 +14,13 @@ test("academy contact information and unconfirmed address remain intact",()=>{
   assert.equal(site.contact.email,"alnasar609@gmail.com");
   assert.equal(site.contact.address,"");
   assert.equal(site.contact.phone,"");
-  assert.ok(Object.values(site.contact.socials).every(value=>value===""));
+  const socials=site.contact.socials.map(item=>item.href);
+  assert.deepEqual(socials,[
+    "https://www.facebook.com/profile.php?id=61595069795141",
+    "https://www.youtube.com/@Al-Nasr-eng7tn",
+    "https://www.tiktok.com/@alnasr453",
+    "https://www.tiktok.com/@alnasrvlogs",
+  ]);
 });
 test("admission copy describes saved applications and IELTS has no stale launch announcement",()=>{
   assert.match(site.pages.admission.paragraphs.join(" "),/saved.*review/);

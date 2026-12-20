@@ -18,7 +18,12 @@ export const site = {
     address: "",
     map: "",
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d23894.209194771494!2d72.00630517125039!3d34.66459821577779!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dc06b2f81bf501%3A0x4c8e27508a99b797!2sChakdara%2C%20Pakistan!5e1!3m2!1sen!2s!4v1796559361269!5m2!1sen!2s",
-    socials: { facebook: "", youtube: "", tiktok: "", instagram: "", linkedin: "" },
+    socials: [
+      { id: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61595069795141" },
+      { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@Al-Nasr-eng7tn" },
+      { id: "tiktok", label: "TikTok", handle: "@alnasr453", href: "https://www.tiktok.com/@alnasr453" },
+      { id: "tiktok", label: "TikTok Vlogs", handle: "@alnasrvlogs", href: "https://www.tiktok.com/@alnasrvlogs" },
+    ],
   },
   ui: {
     home: "Home",
@@ -172,7 +177,7 @@ export const site = {
       contact: true,
       sections: [
         { heading: "Academy location & Google Maps", paragraphs: ["Al-Nasr English Language Academy is in Chakdara, Pakistan. Contact us on WhatsApp for the exact address and Google Maps pin before visiting."] },
-        { heading: "Social media", paragraphs: ["Official Facebook, YouTube, TikTok and other social media links will be added once the academy provides its verified profiles."] },
+        { heading: "Social media", paragraphs: ["Follow Al-Nasr on Facebook, YouTube, and both official TikTok accounts. The links open the academy profiles."] },
       ],
     },
     admission: {
